@@ -25,10 +25,14 @@ Windows Authenticode signing is intentionally outside this test profile. Windows
 
 ## Publication and recovery
 
-All four builds and quality checks must succeed. The publication job validates required payloads/signatures and both DMGs, uploads a draft Release, publishes it, then commits the Stable channel JSON to `main`. Only the publication job has repository write permission. A published Release is never overwritten; use a higher version for fixes. If channel publication fails after Release publication, inspect the published assets and repair the channel separately rather than replacing those assets.
+All four builds and focused release-profile checks must succeed. The owner requested this temporary workflow omit coverage and unrelated full regression checks. The publication job validates required payloads/signatures and both DMGs, uploads a draft Release, publishes it, then commits the Stable channel JSON to `main`. Only the publication job has repository write permission. A published Release is never overwritten; use a higher version for fixes. If channel publication fails after Release publication, inspect the published assets and repair the channel separately rather than replacing those assets.
 
 The test feed uses raw GitHub content to avoid requiring a Pages deployment or a separate update server. Before production, choose a permanent update endpoint and implement a dedicated channel-promotion operation that can safely retry and rejects version regressions. Repository settings, secrets and feed addresses must be configured again when moving to the final repository.
 
 ## Acceptance evidence
 
 CI success and the presence of `.sig` files do not prove an installed application can upgrade. On each supported platform, install version A, publish B, use the mouse-driven update path, verify progress and installation, restart, and confirm version B and preservation of documents/settings. Test manual checks, offline/download failure, rejected invalid signatures and update/restart behavior with unsaved documents. Keep all test data separate from user documents. Record results in the release handoff; do not claim cross-platform acceptance from macOS alone.
+
+## Verified run — 2026-12-06
+
+Tags `ink-test-v0.1.0` and `ink-test-v0.1.1` both completed the four-platform pipeline and automatic Release/Stable-feed publication. On macOS ARM64, the running 0.1.0 application detected, downloaded, installed and restarted into 0.1.1; its saved document, unsaved draft and tabs were retained. Both versions passed native signature/notarization checks. Windows, Linux and Intel macOS installed upgrades still require device acceptance.
