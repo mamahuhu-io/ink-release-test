@@ -1,23 +1,23 @@
 {
-  "version": "0.1.0",
-  "notes": "Ink Test 0.1.0: isolated online upgrade acceptance build.",
-  "pub_date": "2026-12-06T13:28:47.559Z",
+  "version": "0.1.1",
+  "notes": "Ink Test 0.1.1: isolated online upgrade acceptance build.",
+  "pub_date": "2026-12-06T13:42:23.666Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSYnl0dXduZEVNRTZTb3p5ZHRCMHVXQ1RHcVVQckVlNUFvTnNMQUNPdzBMQmhKcTlKR3JQT1dTTnZQZlZkN291ZXJ4MEdWNlhYUWRrRnRPVWYvVXJHbFVHYTZ5bUFZWVE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTYzNDA5CWZpbGU6SW5rIFRlc3QuYXBwLnRhci5negpGczVBNHdxK2xka2ZkUXdmTjg2bjQrUXIwK1laRWY3TGpDSUgxR1BjamdqanBPSFdhN2srNDZrVnVFMmQzY2c5V2lnNTA3S2hNK0E1T2hRNHlOOVNCZz09Cg==",
-      "url": "https://github.com/mamahuhu-io/ink-release-test/releases/download/ink-test-v0.1.0/macos-arm64--Ink.Test.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSYnl0dXduZEVNRTU0ZUQxMFRzQ3RBT200SzdsbmlobmNhVldUQ1pMS0FEZ2UydkRHK0ZpQXpoNFBoS1R6anJ1UnhUZkJBd1VIRTIveHFadmM1MExzMnpNS09vSnREMVE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTY0NDE4CWZpbGU6SW5rIFRlc3QuYXBwLnRhci5negovMGVJM0lVZzkrYWhCUS9LaFc4eWFoKzg1eTB0eEYxL1pqbHJqVlFQeWJSRjBKVGJISWZDKzlQWmI3c0g0di9USE5lTUU0bzYwQ1pVbWtNU29JY09CQT09Cg==",
+      "url": "https://github.com/mamahuhu-io/ink-release-test/releases/download/ink-test-v0.1.1/macos-arm64--Ink.Test.app.tar.gz"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSYnl0dXduZEVNRSsyM0hmM0ZCV0lNUmthL3FwejdpNGtQTUlqU2pkSnpCRlZvVWNhOUZ4UWxnb2thcWViN3VzaHhJU1g0VUNUT2oyM2JLMlJyMTdxTWtGUjUzSTUrdGdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTYzNDUwCWZpbGU6SW5rIFRlc3QuYXBwLnRhci5negpXVVU4UDVqVUVpdzdhWmJDQVBidml0RmpTUlFNRUdoT2NwNHg3eUx1TDdCZVhVSzE2ejhaOHBxVjRuM09UMk1mQmxaRHVzN1FmSzhRNnh6MXZsSHVBUT09Cg==",
-      "url": "https://github.com/mamahuhu-io/ink-release-test/releases/download/ink-test-v0.1.0/macos-x64--Ink.Test.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSYnl0dXduZEVNRS9MZHIxb28ySkZnaVlkMXBhQU5nSjRlbmw0STVlcCtadXNmdDNuU2tVTHZMQmVCTWx3dFhGVEoxL3dyNXlYRkpyTytrV0lOMGNzSHpqYkRzd2hOMlFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTY0MzIyCWZpbGU6SW5rIFRlc3QuYXBwLnRhci5nego4UjBEMjdVZVZTUmt5M2NicXY2NjFLaUVZazJWZU9tSjdFdzdrVHovZGFLaXY5VWpqUHJhWmZoNm5hRnhYNXhtTXFQc2d2U3VUSjYyeUZ3ZE5SZWRCUT09Cg==",
+      "url": "https://github.com/mamahuhu-io/ink-release-test/releases/download/ink-test-v0.1.1/macos-x64--Ink.Test.app.tar.gz"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSYnl0dXduZEVNRTNsM09tOHgvMXc2UTBBZmZDQXQ0TVNIUTJPMWF0NklLVFFYUEVidG5VVnNDWlkrN21Tak13Nk9TMVdJWjBsRU9hNEpjK2gzbk9qZ3lsRU1DN3FGclFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTYzNjU2CWZpbGU6SW5rIFRlc3RfMC4xLjBfeDY0LXNldHVwLmV4ZQpENkoyNnNTZ0hlVVhzQ2xSS3FwY2J3QzRWQWZaNGMxSmRFRjJUZ01LcXMvOFdZdUt3aTI3dmc2UE1PVzJhbkUrTVpIVFlJa2JBS0FFdEs0bFJNN0hBUT09Cg==",
-      "url": "https://github.com/mamahuhu-io/ink-release-test/releases/download/ink-test-v0.1.0/windows-x64--Ink.Test.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSYnl0dXduZEVNRS9NemgraWFKRHRuSjJVL2VQNUMrT0hqWHlCMjJDZnlWb0MvaXQ1eGdUZlE0WVV3QVJ0QWl2cUZsbnVWY0xxMnJpY29YUEN6Syt1bmdraXJ6bjAzbGdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTY0MzUzCWZpbGU6SW5rIFRlc3RfMC4xLjFfeDY0LXNldHVwLmV4ZQp3ODlUd2g4czk5VWFSZVZtK0hrRnZpSHE5eEkxdVd4OU1WSXVQUVFSVjFJZU5KSzhBTWQ2S3c0M1NLZWV4Q3JIWjJJaHJRVnJreTNiQWRPM1lyV2pDdz09Cg==",
+      "url": "https://github.com/mamahuhu-io/ink-release-test/releases/download/ink-test-v0.1.1/windows-x64--Ink.Test.exe"
     },
     "linux-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSYnl0dXduZEVNRTZEdGcrZjN2YnFOdkhadk5DWGluRUZ6UnFDenpVMmk2SGhZcC9RT0ZvWVIxSW1OWUVBcGRwb1RLdmhzd1Z5RlRLdVdMakh6QitqeVl2TE1wUktocVFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTYzNjcyCWZpbGU6SW5rIFRlc3RfMC4xLjBfYW1kNjQuQXBwSW1hZ2UKd25Xa0EwRXU3ZW5qcnRWTmZNNC9rR2piOHlOOG41czNpL0xLZG5UUitGSER1bE5SWWM4TlF6V25CaDhiTGs4Qm5CUUtLeDY0aytQNXNGZGZxQjZjQ0E9PQo=",
-      "url": "https://github.com/mamahuhu-io/ink-release-test/releases/download/ink-test-v0.1.0/linux-x64--Ink.Test.AppImage"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSYnl0dXduZEVNRTRybVdVZnRidG5uQUVDM3dDbkk5MFBXK3A1S0lHT0FNZ3Vvd094bDZta1NpUVhsTGhsc1JaWkVUWHZYY1JMaEUwL2hWdlQ4R1hGQjNrY215eHlPMUFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTY0NDQwCWZpbGU6SW5rIFRlc3RfMC4xLjFfYW1kNjQuQXBwSW1hZ2UKYXVHZzFQdFlvbWZ3dzl0N1poRklSc01qa1llZ3RaUEdKM3hzeDBQcWhSRHRPL2xUQ3IrQjVtQU5TVHhka2FOMTRQZ0QwaEJtK0txdUFNMDRPNFBvREE9PQo=",
+      "url": "https://github.com/mamahuhu-io/ink-release-test/releases/download/ink-test-v0.1.1/linux-x64--Ink.Test.AppImage"
     }
   }
 }
