@@ -1,0 +1,36 @@
+diff --git a/src/code.ts b/src/code.ts
+--- a/src/code.ts
++++ b/src/code.ts
+@@ -106,7 +106,7 @@
+     }
+   },
+ 
+-  excludes: '_',
++  excludes: 'code bold italic underline strike textColor backgroundColor',
+ 
+   code: true,
+ 
+diff --git a/dist/index.js b/dist/index.js
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -55,7 +55,7 @@
+ 	addOptions() {
+ 		return { HTMLAttributes: {} };
+ 	},
+-	excludes: "_",
++	excludes: "code bold italic underline strike textColor backgroundColor",
+ 	code: true,
+ 	exitable: true,
+ 	parseHTML() {
+diff --git a/dist/index.cjs b/dist/index.cjs
+--- a/dist/index.cjs
++++ b/dist/index.cjs
+@@ -59,7 +59,7 @@
+ 	addOptions() {
+ 		return { HTMLAttributes: {} };
+ 	},
+-	excludes: "_",
++	excludes: "code bold italic underline strike textColor backgroundColor",
+ 	code: true,
+ 	exitable: true,
+ 	parseHTML() {

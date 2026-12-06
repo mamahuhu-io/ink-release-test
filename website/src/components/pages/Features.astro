@@ -1,0 +1,8 @@
+---
+import { localeForPath } from '../../lib/i18n.mjs';
+const { t, href } = localeForPath(Astro.url.pathname);
+import Layout from '../../layouts/Layout.astro';
+import Editor from '../Editor.astro';
+const items = [[t("文件与标签页"), t("直接打开本地文档或文件夹，用文件树浏览，用标签页在文稿之间切换。"), '/docs/guides/work-with-documents/'], [t("富文本与源码"), t("以熟悉的方式书写，也能切换到 Markdown 源码，掌握文字的每一处细节。"), '/docs/guides/use-rich-editor/'], [t("目录与内容导航"), t("通过标题目录定位长文，用 Markdown 链接连接相关内容。"), '/docs/guides/use-table-of-contents/'], [t("Git 历史"), t("查看修改、创建本地提交。配置远程仓库后，再选择同步自己的文稿。"), '/docs/concepts/git/'], [t("可选 AI 工作区"), t("使用已安装的编码代理，或配置本地与 API 模型，按需辅助写作与整理。"), '/docs/concepts/ai/'], [t("主题与排版"), t("选择内置主题，或导入自定义配色、字体与编辑器样式。主题与文稿分开保存，让外观随你，文字依旧属于你。"), '/docs/guides/manage-display-preferences/']];
+---
+<Layout title={t("恰到好处的写作工具")} active="features"><main id="main" class="wrap"><section class="page-heading"><div class="eyebrow">THOUGHTFULLY SIMPLE.</div><h1>{t("工具在手边，")}<br />{t("心思在文字里。")}</h1><p>{t("从日常记录到认真写作，")}<br />{t("让需要的能力，自然出现在需要的时候。")}</p></section><Editor compact /><section class="section feature-grid feature-details">{items.map(([title,body,url], i) => <Fragment key={url}><article class="feature"><span class="feature-number">0{i+1}</span><h2>{title}</h2><p>{body}{i === 4 && <> {t("也可通过 MCP，让外部 AI 工具搜索和整理授权文档。")}</>}</p><a href={href(url)}>{t("阅读使用指南")}<span>↗</span></a>{i === 4 && <a href={href('/docs/guides/connect-external-ai/')}>{t("连接外部 AI 工具")}<span aria-hidden="true">→</span></a>}</article></Fragment>)}</section><div class="page-cta"><h2>{t("从一份文稿开始。")}</h2><a class="button primary" href={href("/download/")}>{t("获取 Ink ↗")}</a></div></main></Layout>

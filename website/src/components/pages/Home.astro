@@ -1,0 +1,34 @@
+---
+import { localeForPath } from '../../lib/i18n.mjs';
+const { t, href, lang } = localeForPath(Astro.url.pathname);
+import Layout from '../../layouts/Layout.astro';
+import Editor from '../Editor.astro';
+import ThemeShowcase from '../ThemeShowcase.astro';
+import RepositoryLink from '../RepositoryLink.astro';
+const features = [
+  ['01', t("从文件开始，简单就好。"), t("打开一份 Markdown，或整个文件夹。熟悉的目录、清晰的标签页，让每一篇文字都有自己的位置。"), t("文件与文件夹"), '▱'],
+  ['02', t("写下所想，保持心流。"), t("在富文本与源码之间自在切换。标题、列表、代码与目录，让短暂的灵感，也能成为完整的表达。"), t("Markdown 编辑"), 'Aa'],
+  ['03', t("每一次修改，都有来处。"), t("需要时再开启 Git。查看差异、保存提交、连接远程仓库，让重要的文字有迹可循。"), t("可选 Git 支持"), '⑂'],
+];
+---
+<Layout>
+  <main id="main">
+    <section class="hero wrap">
+      <div class="eyebrow"><span class="status-dot"></span>{t("本地优先的 Markdown 写作空间")}</div>
+      <h1>{t("让想法，")}<span class="hero-accent">{t("自然成文")}<svg viewBox="0 0 340 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 Q156 -2 335 8" /></svg></span>{lang === 'en' ? '.' : '。'}</h1>
+      <p class="hero-description">{t("从一份文稿，到一个自己的写作空间。")}<br />{t("少一些打扰，多一些专注。你的文字，始终在你手中。")}</p>
+      <div class="actions"><a class="button primary" href={href("/download/")}>{t("认识你的新写作空间")}<span>↗</span></a><a class="button quiet" href={href("/docs/")}>{t("从这里开始")}<span>→</span></a></div>
+      <div class="hero-notes"><span>{t("◉ &nbsp; 本地文件")}</span><RepositoryLink placement="home" label={t("◇ &nbsp; 开放源代码")} /><span>{t("↗ &nbsp; 自由连接 Git 与 AI")}</span></div>
+      <div class="hero-stage"><div class="stage-glow"></div><Editor /><div class="stage-note"><span>YOUR FILES. YOUR WRITING SPACE.</span><span>{t("编辑器界面示意 · 非应用截图")}</span></div></div>
+    </section>
+    <div class="principles wrap"><span>{t("让写作回归简单")}</span><div>{t("Markdown 原生")}</div><i></i><div>{t("文件就在本机")}</div><i></i><div>{t("Git 按需开启")}</div><i></i><div>{t("AI 自由选择")}</div></div>
+    <section class="section wrap" id="features">
+      <div class="section-head"><div class="eyebrow">A LITTLE LESS. A LOT MORE.</div><h2>{t("恰到好处的工具，")}<br />{t("留给文字更多空间。")}</h2><p>{t("写作不必从搭建复杂系统开始。")}<br />{t("打开、记录、连接，按自己的方式慢慢积累。")}</p></div>
+      <div class="feature-grid">{features.map(([number, title, text, tag, icon]) => <Fragment key={number}><article class="feature"><div class="feature-top"><span class="feature-icon">{icon}</span><span class="feature-number">{number}</span></div><h3>{title}</h3><p>{text}</p><a href={href("/features/")}>{tag} <span>↗</span></a></article></Fragment>)}</div>
+    </section>
+    <ThemeShowcase />
+    <section class="ownership"><div class="wrap ownership-grid"><div><div class="eyebrow">PLAIN FILES. OPEN POSSIBILITIES.</div><h2>{t("文字属于你。")}<br />{t("选择，也属于你。")}</h2><p>{t("文稿以 Markdown 保存在磁盘上。用熟悉的文件夹组织内容，也能在其他工具中继续阅读与编辑。")}</p><p>{t("需要协作与版本记录，就连接 Git。需要另一种思路，就打开 AI 工作区。一切跟随你的节奏。")}</p><a class="text-link" href={href("/docs/concepts/files-and-folders/")}>{t("了解 Ink 的文件方式")}<span>→</span></a></div><div class="file-art"><div class="file-art-top"><span>{t("▱ &nbsp; 我的写作空间")}</span><span>LOCAL</span></div><div class="file-row"><span class="file-icon blue">md</span><div>{t("一个新的开始.md")}<small>{t("想法，落在文字里。")}</small></div><span>↗</span></div><div class="file-row"><span class="file-icon purple">md</span><div>{t("阅读与思考.md")}<small>{t("让片段，慢慢相连。")}</small></div><span>↗</span></div><div class="file-row"><span class="file-icon sand">▧</span><div>attachments/<small>{t("图片与附件，就在旁边。")}</small></div><span>↗</span></div><div class="file-art-bottom"><span class="status-dot"></span>{t("普通文件，不普通的可能。")}</div></div></div></section>
+    <section class="section wrap getting-started"><div class="section-head"><div class="eyebrow">A SPACE TO BEGIN.</div><h2>{t("下一篇，")}<br />{t("从这里开始。")}</h2><p>{t("不必一次了解所有功能。")}<br />{t("先打开一份文稿，再慢慢找到适合自己的方式。")}</p></div><div class="guide-grid">{[['01', '打开文件与文件夹', '从已有文稿开始，无需重新整理你的内容。', '/docs/start/open-files-and-folders/'], ['02', '找到自己的写作节奏', '认识富文本、源码和随手可用的编辑工具。', '/docs/guides/use-rich-editor/'], ['03', '连接更多可能', '按需了解 Git 历史与 AI 工作区。', '/docs/concepts/ai/']].map(([n,title,description,url]) => <Fragment key={url}><a class="guide-card" href={href(url)}><span>{n}<b>↗</b></span><h3>{t(title)}</h3><p>{t(description)}</p></a></Fragment>)}</div></section>
+    <section class="closing wrap"><div class="eyebrow">MAKE ROOM FOR YOUR NEXT IDEA.</div><h2>{t("留一片空白，")}<br />{t("写一点自己的东西。")}</h2><a class="button primary" href={href("/download/")}>{t("开始使用 Ink")}<span>↗</span></a><p>{t("目前提供源码构建指引，正式安装包准备中。")}</p></section>
+  </main>
+</Layout>

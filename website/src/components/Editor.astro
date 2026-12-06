@@ -1,0 +1,12 @@
+---
+import { localeForPath } from '../lib/i18n.mjs';
+const { t } = localeForPath(Astro.url.pathname);
+const { compact = false } = Astro.props;
+---
+<div class:list={['editor', { compact }]} aria-label={t("Ink 编辑器界面示意")}>
+  <div class="editor-bar"><div class="traffic"><i></i><i></i><i></i></div><span>{t("一个安静的写作空间")}</span><span class="bar-symbol">◫</span></div>
+  <div class="editor-body">
+    <aside class="editor-sidebar"><div class="sidebar-title"><span>{t("我的文稿")}</span><span>＋</span></div><div class="mock-search">⌕ <span>{t("查找文件…")}</span><small>⌘ K</small></div><div class="tree-label">{t("⌄ &nbsp;▱ &nbsp; 写作空间")}</div><div class="tree-item">{t("▱ &nbsp; 随手记")}</div><div class="tree-item">{t("▱ &nbsp; 阅读与思考")}</div><div class="tree-item">{t("⌄ &nbsp; 项目")}</div><div class="tree-item selected">{t("▤ &nbsp; 留一点空间给想法")}</div><div class="tree-item indent">{t("▤ &nbsp; 一个新的开始")}</div><div class="tree-item indent">{t("▤ &nbsp; 灵感清单")}</div><div class="sidebar-bottom">{t("⑂ &nbsp; 本地文件")}<span>{t("一切就绪")}</span></div></aside>
+    <div class="editor-main"><div class="tabs"><span>{t("▤ &nbsp; 留一点空间给想法.md")}<small>×</small></span><span class="tab-plus">＋</span><span class="tab-tools">〈/〉 &nbsp; ◫ &nbsp; ···</span></div><div class="paper"><div class="paper-meta">{t("随笔 &nbsp; / &nbsp; 写作日常")}</div><h2>{t("留一点空间给想法")}<span class="cursor"></span></h2><p class="paper-intro">{t("好的文字，往往从一个简单的念头开始。")}</p><p>{t("打开一份文稿，记下此刻的想法。不必急着组织，也不必让每一句话都恰到好处。")}</p><blockquote>{t("把注意力交还给文字，")}<br />{t("让思考按自己的节奏发生。")}</blockquote><h3>{t("从这里，慢慢展开")}</h3><div class="mock-check"><span>✓</span>{t("记下一个值得继续思考的问题")}</div><div class="mock-check"><span>✓</span>{t("把零散的片段，连接成自己的表达")}</div><div class="mock-check unchecked"><span></span>{t("给明天的自己，留一点新的可能")}</div><div class="paper-link">{t("↗ &nbsp; 一个新的开始")}</div></div><div class="editor-status"><span>Markdown &nbsp; · &nbsp; UTF-8</span><span>{t("文字留在本机 &nbsp; ●")}</span></div></div>
+  </div>
+</div>

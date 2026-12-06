@@ -1,0 +1,341 @@
+{
+  "reviewed_on": "2026-10-25",
+  "scope": "Local preview only; manually authored Chinese translations; code examples preserved verbatim.",
+  "documents": [
+    {
+      "slug": "concepts/ai",
+      "english_source": "website/src/content/en/concepts/ai.md",
+      "english_sha256": "40c09da29bcfec4f660ec5d734493ea5ca54eb63453d58c0c714bb7aa21dd93d",
+      "chinese_source": "src/content/zh/concepts/ai.md",
+      "chinese_sha256": "23c072394f0b65ae7c4e5f12f875e950e9d908a368f7031fa77ce39c6286a563",
+      "upstream_source": "site/concepts/ai.md",
+      "upstream_sha256": "aed7bfdf08d3ecfed62ac57dfabd4a18341e534ac1bbeb8d2406235a76dc884a"
+    },
+    {
+      "slug": "concepts/documents",
+      "english_source": "site/concepts/documents.md",
+      "english_sha256": "f68710fb15d4ce779f079a0579ce16a1fa35c5e07667ba2ba181d7574fca5cb6",
+      "chinese_source": "src/content/zh/concepts/documents.md",
+      "chinese_sha256": "3909ec42d07fa1932ae41cac867d93d515f261c9dc72a9d1ca89d57188e381b8"
+    },
+    {
+      "slug": "concepts/editor",
+      "english_source": "site/concepts/editor.md",
+      "english_sha256": "fac7af9a3b2a4001e01931d96913092996be8fce462b645344085b7b46f1c9d8",
+      "chinese_source": "src/content/zh/concepts/editor.md",
+      "chinese_sha256": "8deec0e8d397564a97403e8ba37b2fe5402c8da3305da2db7ba85fa928bde378"
+    },
+    {
+      "slug": "concepts/files-and-folders",
+      "english_source": "site/concepts/files-and-folders.md",
+      "english_sha256": "72fe561fdd8cb58d64b760b87dee12fba21dc34f736f6481b14fa13c1f091827",
+      "chinese_source": "src/content/zh/concepts/files-and-folders.md",
+      "chinese_sha256": "6ef8cf9b35766d8f4c83131aa1fb3c7cc65fdf58ff5bc5516e118771ff902958"
+    },
+    {
+      "slug": "concepts/files-and-media",
+      "english_source": "site/concepts/files-and-media.md",
+      "english_sha256": "eccc6117026470f2b79e8fa0fdbaa054b7f2205b4ef411686c7e4c4c4ea24ceb",
+      "chinese_source": "src/content/zh/concepts/files-and-media.md",
+      "chinese_sha256": "5432a3a324e43858039bff72d0970034e6f641a02e57a917c66697c67a438817"
+    },
+    {
+      "slug": "concepts/git",
+      "english_source": "site/concepts/git.md",
+      "english_sha256": "ab3f5548e910b5bdb14a9816c6a1f2420650c5c1f849c216daf7742e37aee4f7",
+      "chinese_source": "src/content/zh/concepts/git.md",
+      "chinese_sha256": "a36183e85ba7ccbd1d208adcf2e7e286e7f3bf8a8f9afc077fb9dd9ed12b7955"
+    },
+    {
+      "slug": "concepts/spreadsheets",
+      "english_source": "site/concepts/spreadsheets.md",
+      "english_sha256": "46ee9089d772fffa72be4617201474ebd6cbcf5dd8671ca992487e0500625fb3",
+      "chinese_source": "src/content/zh/concepts/spreadsheets.md",
+      "chinese_sha256": "3f55c0ecdbf5ad504b2e9359f15ff975f414e7ca8f72dc3d74532c3872fea9c6"
+    },
+    {
+      "slug": "guides/commit-and-push",
+      "english_source": "site/guides/commit-and-push.md",
+      "english_sha256": "7a6962f1029cbf0e2ba8fc73cda3ed37d040bea5c5820800c82786fb07e645f9",
+      "chinese_source": "src/content/zh/guides/commit-and-push.md",
+      "chinese_sha256": "1f60b7c9e15f2c5317a7b3072b4695b8b147de21b55dcc7d8607169b5269b3f3"
+    },
+    {
+      "slug": "guides/configure-ai-models",
+      "english_source": "site/guides/configure-ai-models.md",
+      "english_sha256": "b5fb0d812e4fd7168de29fd1b51a5d8ec47559934225665fb1af9e9c7a833480",
+      "chinese_source": "src/content/zh/guides/configure-ai-models.md",
+      "chinese_sha256": "a3ba469185a3b1fa388a8678a50fba9937deaf04babef8f2de0008f5c54333c9"
+    },
+    {
+      "slug": "guides/connect-a-git-remote",
+      "english_source": "site/guides/connect-a-git-remote.md",
+      "english_sha256": "efe4f3fd1c50c218a8f77ffb915f78ef0d4c64da2ae98c9a9e6052e27fd0a54e",
+      "chinese_source": "src/content/zh/guides/connect-a-git-remote.md",
+      "chinese_sha256": "96a878b4412d5139406a0e429280d348aef71f7c7653c5b86748fc3b8320cb57"
+    },
+    {
+      "slug": "guides/create-document",
+      "english_source": "site/guides/create-document.md",
+      "english_sha256": "60c9a399b237b2b8f456062d9bf6004ca14b6cb8a23cbabab6c7b0f5462eb414",
+      "chinese_source": "src/content/zh/guides/create-document.md",
+      "chinese_sha256": "e9757d4a842b7f5958b55ad458e69b6227ac52c1cf2e9994d1d76d9c73aeef48"
+    },
+    {
+      "slug": "guides/link-documents",
+      "english_source": "site/guides/link-documents.md",
+      "english_sha256": "d9771a7264d957db244e5bb2de55648fda0e6ef7f539cbf553e34802dbf7c23a",
+      "chinese_source": "src/content/zh/guides/link-documents.md",
+      "chinese_sha256": "82ecf8bc98988be3e12d291d9ca1aa15ad9fab587f01eccee178307a2a668d6a"
+    },
+    {
+      "slug": "guides/manage-display-preferences",
+      "english_source": "website/src/content/en/guides/manage-display-preferences.md",
+      "english_sha256": "7f39e8077b8f148df19c7037b350a41aa5e9516b098cbc18e26454f655004f25",
+      "chinese_source": "src/content/zh/guides/manage-display-preferences.md",
+      "chinese_sha256": "8e0f0ff32b29db51aace192c6fd761544cc858c2d9cdb84f42df11223ec9e8e2",
+      "upstream_source": "site/guides/manage-display-preferences.md",
+      "upstream_sha256": "fbeef5bdb6dd14ee6561bddd0d52ee4ab3bdce2f760f666e641c2855995f3c9c"
+    },
+    {
+      "slug": "guides/use-ai-panel",
+      "english_source": "site/guides/use-ai-panel.md",
+      "english_sha256": "fe2b6586da0e2ca55eed2813b3867839bf98dd4a57b69e8b1a14320f6806b8d9",
+      "chinese_source": "src/content/zh/guides/use-ai-panel.md",
+      "chinese_sha256": "ed61ee59b0635908a07523dd258aef02b0a6faefef7f009eb6485179d0aea377"
+    },
+    {
+      "slug": "guides/use-command-palette",
+      "english_source": "site/guides/use-command-palette.md",
+      "english_sha256": "abb1008b3b7bb87240224049452ae54610423d3a6d7545fe05c89c42fe7774d4",
+      "chinese_source": "src/content/zh/guides/use-command-palette.md",
+      "chinese_sha256": "ff963cd6756218ca8eec473ffada048ede3ec6ec6b4a34cefd01d948aac73678"
+    },
+    {
+      "slug": "guides/use-html-blocks",
+      "english_source": "site/guides/use-html-blocks.md",
+      "english_sha256": "c3bb6fcb97e0432f1b9573b0fb0af8ffa5fee1e92de7213bbd9b3dcd241ffb9e",
+      "chinese_source": "src/content/zh/guides/use-html-blocks.md",
+      "chinese_sha256": "afeb39d9a196e2bc170a8b6648ea3ed9c6aca8fb5bf2ff7cd5b56a610bff3db9"
+    },
+    {
+      "slug": "guides/use-media-previews",
+      "english_source": "site/guides/use-media-previews.md",
+      "english_sha256": "b091d242d56223cbdd27d2dda2ce33f51943d0047823ae08f02ee93634ebe2a8",
+      "chinese_source": "src/content/zh/guides/use-media-previews.md",
+      "chinese_sha256": "3e47a13ddd0b58f587106502443c28577b2b5d4dde48d64964f534916a1279d8"
+    },
+    {
+      "slug": "guides/use-rich-editor",
+      "english_source": "site/guides/use-rich-editor.md",
+      "english_sha256": "10ab8b3b34586e083438350a242bfed1cbf9603fc991505e29f3ecab12f390c8",
+      "chinese_source": "src/content/zh/guides/use-rich-editor.md",
+      "chinese_sha256": "a1cef75c08693ee0a9388ec90bd67700a6b2741a296eaab8e84d8aeadd9cedef"
+    },
+    {
+      "slug": "guides/use-spreadsheets",
+      "english_source": "site/guides/use-spreadsheets.md",
+      "english_sha256": "c0c65328d250f89ab16f2c2523381fce6cd1b4b981fc4da417c79f691e215475",
+      "chinese_source": "src/content/zh/guides/use-spreadsheets.md",
+      "chinese_sha256": "7319e24c0724c37f8b488e71708085efb5f968565313dbdd9ff826f959898cff"
+    },
+    {
+      "slug": "guides/use-table-of-contents",
+      "english_source": "site/guides/use-table-of-contents.md",
+      "english_sha256": "9e86bb1d5596e4de233cc1f0b9158d1c76481353960f76785927f322b9003ab4",
+      "chinese_source": "src/content/zh/guides/use-table-of-contents.md",
+      "chinese_sha256": "2747beb726d1b82bd660e5eff0c3c3644cb9d010515e1819e5257e463ec6cba3"
+    },
+    {
+      "slug": "guides/work-with-documents",
+      "english_source": "site/guides/work-with-documents.md",
+      "english_sha256": "dfc48f4de22ed6807cad6434b40be68d88d48814c832d1de7fef71d7bf78e9e8",
+      "chinese_source": "src/content/zh/guides/work-with-documents.md",
+      "chinese_sha256": "486aa2a32bf837a937010eb5c41b4a54a5b75f2bc2074c46164c138d29ee3f3b"
+    },
+    {
+      "slug": "reference/contribute",
+      "english_source": "website/src/content/en/reference/contribute.md",
+      "english_sha256": "4dfba65006c42ecacf0c98684091ef5048c5859d1854c4c7968832b6cb11fda1",
+      "chinese_source": "src/content/zh/reference/contribute.md",
+      "chinese_sha256": "ab751c3bc28f402355e0d33cabebb188338fa1d6dfc575f0029cb44d4500a9c1",
+      "upstream_source": "site/reference/contribute.md",
+      "upstream_sha256": "812c4968bc22042ddca3b43894ff4ef1c04160351199afebfbb67f3a84e9a978"
+    },
+    {
+      "slug": "reference/docs-maintenance",
+      "english_source": "site/reference/docs-maintenance.md",
+      "english_sha256": "ec37c9c47b673d677f5897e805b966b80bd18de2d21ecd36d04f81751dde7582",
+      "chinese_source": "src/content/zh/reference/docs-maintenance.md",
+      "chinese_sha256": "5d1cd2d7f2b86e113fc8cef63c45488dffe0ffc73b7e889a095f4fc9e88abdf7"
+    },
+    {
+      "slug": "reference/document-expressions",
+      "english_source": "site/reference/document-expressions.md",
+      "english_sha256": "43351cb9554f696f9a10327afc5137c3623e210eb5ef052d8e362b7dafdcbf9e",
+      "chinese_source": "src/content/zh/reference/document-expressions.md",
+      "chinese_sha256": "ca97678754d41738704b8cfb2231ae378a882c44339c6868a191dc48a15cc9a6"
+    },
+    {
+      "slug": "reference/existing-documents",
+      "english_source": "site/reference/existing-documents.md",
+      "english_sha256": "6383ca0c7738fdf0656f535aab543ad8c7b0124627f41041c4960ebd0e20fe03",
+      "chinese_source": "src/content/zh/reference/existing-documents.md",
+      "chinese_sha256": "8318d8b0b29426b7adc088434c404e480e0f83b1e71ec08efab0b9c0c3cf58e8"
+    },
+    {
+      "slug": "reference/file-layout",
+      "english_source": "site/reference/file-layout.md",
+      "english_sha256": "13ff6b5d65bce38a5b84df2c84186228a2a62093e52bb842162979241540ad84",
+      "chinese_source": "src/content/zh/reference/file-layout.md",
+      "chinese_sha256": "1e33aa542823dd9500d57eb417c54067824f56090d2853674987e7d1d4e9e334"
+    },
+    {
+      "slug": "reference/frontmatter-fields",
+      "english_source": "site/reference/frontmatter-fields.md",
+      "english_sha256": "012c7b601b2e927004a38587697f8210365f69af36020e7109f538ca8ab1d92e",
+      "chinese_source": "src/content/zh/reference/frontmatter-fields.md",
+      "chinese_sha256": "5b0cfa0a44c8fcaedb408d7f1efa1c703ceaa806aed8be517fe95d0a112bcdc2"
+    },
+    {
+      "slug": "reference/keyboard-shortcuts",
+      "english_source": "site/reference/keyboard-shortcuts.md",
+      "english_sha256": "a99e85234fb2f6e94822ae39dc195ad24942f95e423f6e06a16ed5053e93383b",
+      "chinese_source": "src/content/zh/reference/keyboard-shortcuts.md",
+      "chinese_sha256": "5873fabc86d694f0651e9a6712948a1d4b909082741be73da612cefc1441054b"
+    },
+    {
+      "slug": "reference/release-channels",
+      "english_source": "site/reference/release-channels.md",
+      "english_sha256": "2d9e200dea73842f20a443ed98e64c16cf87e71711b0065d0b66b4bd5ce8c619",
+      "chinese_source": "src/content/zh/reference/release-channels.md",
+      "chinese_sha256": "ab232a411053b35dd48abe802adaf3a00936246415dc083b257a1edea6d54952"
+    },
+    {
+      "slug": "reference/spreadsheet-format",
+      "english_source": "site/reference/spreadsheet-format.md",
+      "english_sha256": "0d96138c3a546af3af140611c00cdaca0269b327d23d5afcbc6744f30eb8652c",
+      "chinese_source": "src/content/zh/reference/spreadsheet-format.md",
+      "chinese_sha256": "272bbac16dfdb3643b891079d50b619495ac3c752c3d9b76c8de3200def06e98"
+    },
+    {
+      "slug": "reference/spreadsheet-functions",
+      "english_source": "site/reference/spreadsheet-functions.md",
+      "english_sha256": "59c12a454c452c7c2cccd1206d76f9271ccc788b55713953034eaacac87e20a0",
+      "chinese_source": "src/content/zh/reference/spreadsheet-functions.md",
+      "chinese_sha256": "ce3acdaf2f568d5ea5fb651c47a8ba71757c75e64c4231ec52422ae0970bcb0f"
+    },
+    {
+      "slug": "reference/supported-platforms",
+      "english_source": "site/reference/supported-platforms.md",
+      "english_sha256": "ac105f895f7ff32924abb1874529e20cae6d88bb78519834b5d4cf43d746f128",
+      "chinese_source": "src/content/zh/reference/supported-platforms.md",
+      "chinese_sha256": "a00ebc78323f637a224a54e706c19ea5a8388e4d9526975cd4fe84e5d4f4700a"
+    },
+    {
+      "slug": "start/example-documents",
+      "english_source": "site/start/example-documents.md",
+      "english_sha256": "60ed9a949199ec7ac22095426ba1e51cf33cf112f70a8d5c8f42ef80a939aa2b",
+      "chinese_source": "src/content/zh/start/example-documents.md",
+      "chinese_sha256": "1e52b2cbf503d308cbde6188b75b0e437d252ca2745fce2791795192dfb2ee7a"
+    },
+    {
+      "slug": "start/first-launch",
+      "english_source": "site/start/first-launch.md",
+      "english_sha256": "ffb1ac4d27b552e696f6ece14c517f871b533e13836cb91636737b1f79975355",
+      "chinese_source": "src/content/zh/start/first-launch.md",
+      "chinese_sha256": "cc0483e708157de1eb09a647b7e56c2eb0626c2fc1996b41e32977041a03fb62"
+    },
+    {
+      "slug": "start/install",
+      "english_source": "site/start/install.md",
+      "english_sha256": "f4c70cc25e9093d30701ba016814e11d172c524dbdd6ceca582c033fac2005ef",
+      "chinese_source": "src/content/zh/start/install.md",
+      "chinese_sha256": "5af23a8bb49856ab483209ca13742749d90281cea9d67e2676ee7fa966cbe81f"
+    },
+    {
+      "slug": "start/open-files-and-folders",
+      "english_source": "site/start/open-files-and-folders.md",
+      "english_sha256": "cf37c006ece986cc01d2dcdc05c2fbd084534a7ecb620a2977c7227c6ebf2305",
+      "chinese_source": "src/content/zh/start/open-files-and-folders.md",
+      "chinese_sha256": "10e57a77b640645705bac15d3a1f1805e50818837f6b1e1c7ad8d9c6fb54e7f7"
+    },
+    {
+      "slug": "troubleshooting/ai-agent-not-found",
+      "english_source": "site/troubleshooting/ai-agent-not-found.md",
+      "english_sha256": "b6edec3b578a88aa4d121275b7de39fc3dec329d2622776c6b4ecbd082f1c729",
+      "chinese_source": "src/content/zh/troubleshooting/ai-agent-not-found.md",
+      "chinese_sha256": "1137d66a78f79c777051d22d3ead20ed7fd14820d88c37540eacfa79906e4b12"
+    },
+    {
+      "slug": "troubleshooting/file-or-folder-not-loading",
+      "english_source": "site/troubleshooting/file-or-folder-not-loading.md",
+      "english_sha256": "62a56e139dcb62f131fa601a69b6f9605e0e816b969a411216a790004192f3da",
+      "chinese_source": "src/content/zh/troubleshooting/file-or-folder-not-loading.md",
+      "chinese_sha256": "958d8301e4690c7f18b4a8bbf8db5438b5b0de9a7c127c67df63bbe59584a977"
+    },
+    {
+      "slug": "troubleshooting/git-auth",
+      "english_source": "site/troubleshooting/git-auth.md",
+      "english_sha256": "c48370a83c35163f2c5eea0bdc96e2251f1e9abbb38f115aed5b07e84b0e5b07",
+      "chinese_source": "src/content/zh/troubleshooting/git-auth.md",
+      "chinese_sha256": "1ba3c63abff02a9ec9328d30861f2ee1da0b5741834f2236127660c7fa6f8099"
+    },
+    {
+      "slug": "troubleshooting/model-provider-connection",
+      "english_source": "site/troubleshooting/model-provider-connection.md",
+      "english_sha256": "3f80b75bbd5e4665af1def435a882abfa80bf9cbc2eb7d4dfe0b6024277717ad",
+      "chinese_source": "src/content/zh/troubleshooting/model-provider-connection.md",
+      "chinese_sha256": "a4b08f32d5b5cec5978020ddb94564e5b3219e0f4eb51da4ff90c2ab06e0d98d"
+    },
+    {
+      "slug": "troubleshooting/sync-conflicts",
+      "english_source": "site/troubleshooting/sync-conflicts.md",
+      "english_sha256": "77b8383a97cf243bf26910b02e0d20dd1161b63249a68e42142f2de2ca50a50b",
+      "chinese_source": "src/content/zh/troubleshooting/sync-conflicts.md",
+      "chinese_sha256": "53efb6175f9002810fc73f8ecf771099db3a6875029ef610637d474314555d7e"
+    },
+    {
+      "slug": "themes/create",
+      "english_source": "website/src/content/en/themes/create.md",
+      "english_sha256": "ffd382231e7e8c163c860d3620d3888639a057419838bce825f441c0499a85c0",
+      "chinese_source": "src/content/zh/themes/create.md",
+      "chinese_sha256": "7d2f49667fc8fda418c0102b8263fa6d4b2a91453482ffd7febba56474d3a62a"
+    },
+    {
+      "slug": "themes/packages",
+      "english_source": "website/src/content/en/themes/packages.md",
+      "english_sha256": "66d1d89a10ed19eb334ef2613e6463246f7e8ced6e5d0ea1020b8071760ea298",
+      "chinese_source": "src/content/zh/themes/packages.md",
+      "chinese_sha256": "390d98558526000857a06d94bba5980b42cc2500df1f46692c9b1cf65b347f9e"
+    },
+    {
+      "slug": "themes/reference",
+      "english_source": "website/src/content/en/themes/reference.md",
+      "english_sha256": "bacc8d7a8303f5f1829626025186da162c5dea895c814fe20a339cbcfbb1a889",
+      "chinese_source": "src/content/zh/themes/reference.md",
+      "chinese_sha256": "7739810d7b22292dc5fda51d9fedbb724b08126a99db8863e9623c0fd2ad8302"
+    },
+    {
+      "slug": "guides/connect-external-ai",
+      "english_source": "website/src/content/en/guides/connect-external-ai.md",
+      "english_sha256": "eb79e3e0d9cb2d8b2e04d4bdc280c5f14c88beebd6b80dd0a50453390eb05fdf",
+      "chinese_source": "src/content/zh/guides/connect-external-ai.md",
+      "chinese_sha256": "21d4bb083e632351bf3454513f8bf71c48cff20961f5622520ccfca9bc0d996e"
+    },
+    {
+      "slug": "reference/mcp",
+      "english_source": "website/src/content/en/reference/mcp.md",
+      "english_sha256": "433f9c5e6c25d48d0844df760281ae1545ae89e4f940a63e266d936bbf9f2018",
+      "chinese_source": "src/content/zh/reference/mcp.md",
+      "chinese_sha256": "a664beee22850e6839126c722cae19280d258e6e72c64773aebc12f2960f984e"
+    },
+    {
+      "slug": "troubleshooting/mcp-connection",
+      "english_source": "website/src/content/en/troubleshooting/mcp-connection.md",
+      "english_sha256": "84fef871d9076bfe817a2fc45235d1b1f84ed43855bedacb7701074025573d2a",
+      "chinese_source": "src/content/zh/troubleshooting/mcp-connection.md",
+      "chinese_sha256": "59324bfd0b2ef82539f8fdd3f3cb74bad6fbd197381691d73b737cf26391738a"
+    }
+  ]
+}

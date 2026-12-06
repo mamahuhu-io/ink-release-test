@@ -1,0 +1,18 @@
+.ink-find-match {
+  background-color: color-mix(in srgb, var(--text-primary) 16%, var(--surface-editor));
+  border-radius: 2px;
+}
+
+.ink-find-match.ink-find-match-current {
+  background-color: color-mix(in srgb, var(--text-primary) 28%, var(--surface-editor));
+  outline: 2px solid var(--text-primary);
+  outline-offset: -1px;
+}
+
+@media print {
+  .ink-find-match,
+  .ink-find-match.ink-find-match-current {
+    background-color: transparent;
+    outline: none;
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "my-paper",
+  "name": "My Paper",
+  "variants": {
+    "light": {
+      "colors": {
+        "surface-app": "#FAF8F3",
+        "surface-editor": "#FAF8F3",
+        "surface-sidebar": "#F0ECE3",
+        "text-primary": "#36332E",
+        "text-heading": "#302A22",
+        "accent-blue": "#8B5C2A"
+      }
+    },
+    "dark": {
+      "colors": {
+        "surface-app": "#242320",
+        "surface-editor": "#242320",
+        "surface-sidebar": "#1E1D1A",
+        "text-primary": "#E7E2D9",
+        "text-heading": "#F2ECEE",
+        "accent-blue": "#D8B078"
+      }
+    }
+  },
+  "editor": {
+    "fontFamily": "Georgia, 'Songti SC', serif",
+    "fontSize": 16,
+    "lineHeight": 1.8,
+    "maxWidth": 800,
+    "paragraphSpacing": 10
+  },
+  "headings": { "h1": { "fontSize": 36, "fontWeight": 700 } },
+  "blockquote": { "paddingLeft": 20 },
+  "table": { "fontSize": 15 },
+  "lists": { "itemSpacing": 6 }
+}

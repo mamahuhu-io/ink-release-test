@@ -1,0 +1,10 @@
+--- a/lib/rules/detect-unhandled-async-errors.js
++++ b/lib/rules/detect-unhandled-async-errors.js
+@@ -38,6 +38,7 @@
+ 
+ function isTryCatchStatement (bodyArg) {
+   return bodyArg.type === 'TryStatement' &&
++    bodyArg.handler &&
+     bodyArg.handler.type === 'CatchClause' &&
+     bodyArg.handler.param &&
+     /^(e|err|error|Error|anySpecificError)$/.test(bodyArg.handler.param.name)

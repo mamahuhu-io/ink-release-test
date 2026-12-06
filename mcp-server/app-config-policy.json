@@ -1,0 +1,19 @@
+{
+  "current_namespace": "io.mamahuhu.ink",
+  "development_namespace": "io.mamahuhu.ink.dev",
+  "namespace_read_order": [
+    "current"
+  ],
+  "files": {
+    "settings": "settings.json",
+    "ai_workspace_sessions": "ai-workspace-sessions.json",
+    "window_state": "window-state.json",
+    "ai_provider_secrets": "ai-provider-secrets.json",
+    "document_locations": "document-locations.json"
+  },
+  "read_order": [
+    "preferred config root/current namespace",
+    "platform config root/current namespace when different"
+  ],
+  "write_target": "preferred config root/current namespace"
+}

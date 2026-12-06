@@ -1,0 +1,17 @@
+---
+import { BUILTIN_THEMES } from '../../../src/lib/themes/builtinThemes';
+import { themeVariables } from '../../../src/lib/themes/themeSchema';
+import { localeForPath } from '../lib/i18n.mjs';
+import Editor from './Editor.astro';
+import ThemePreview from './ThemePreview';
+const { lang, href, t } = localeForPath(Astro.url.pathname);
+const themes = BUILTIN_THEMES.map(theme => ({ id: theme.id, name: theme.name, variables: themeVariables(theme, 'light') }));
+---
+<section class="section wrap theme-showcase" id="themes" aria-labelledby="themes-title">
+  <div class="section-head"><div class="eyebrow">A SPACE THAT FEELS LIKE YOU.</div><h2 id="themes-title">{t('让写作空间，')}<br />{t('也有你的风格。')}</h2><p>{t('从配色到字体，让写作空间更合心意。')}<br />{t('支持导入自定义主题，文稿依然是普通 Markdown 文件。')}</p></div>
+  <ThemePreview lang={lang} themes={themes} client:load><Editor compact /></ThemePreview>
+  <div class="theme-showcase-links"><a class="text-link" href={href('/themes/')}>{lang === 'en' ? 'Browse all themes' : '浏览全部主题'}<span aria-hidden="true">→</span></a>
+  <a class="text-link" href={href('/docs/guides/manage-display-preferences/')}>{t('了解主题与排版')}<span aria-hidden="true">→</span></a>
+  </div>
+  <noscript><p class="theme-preview-note">{t('启用 JavaScript 可切换主题预览；主题使用指南始终可读。')}</p></noscript>
+</section>

@@ -1,0 +1,1366 @@
+{
+  "commands": {
+    "fileOpenDocument": {
+      "id": "file-open-document",
+      "route": {
+        "kind": "handler",
+        "handler": "onOpenFile"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "o",
+        "code": "KeyO",
+        "display": "⌘O",
+        "accelerator": "CmdOrCtrl+O"
+      }
+    },
+    "fileSaveAs": {
+      "id": "file-save-as",
+      "route": {
+        "kind": "handler",
+        "handler": "onSaveAs"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl-shift",
+        "key": "s",
+        "code": "KeyS",
+        "display": "⇧⌘S",
+        "accelerator": "CmdOrCtrl+Shift+S"
+      }
+    },
+    "fileCloseTab": {
+      "id": "file-close-tab",
+      "route": {
+        "kind": "handler",
+        "handler": "onCloseTab"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "w",
+        "code": "KeyW",
+        "display": "⌘W",
+        "accelerator": "CmdOrCtrl+W",
+        "requiresManualNativeAcceleratorQa": true
+      }
+    },
+    "appSettings": {
+      "id": "app-settings",
+      "route": {
+        "kind": "handler",
+        "handler": "onOpenSettings"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": ",",
+        "display": "⌘,",
+        "accelerator": "CmdOrCtrl+,",
+        "requiresManualNativeAcceleratorQa": true
+      }
+    },
+    "fileNewDocument": {
+      "id": "file-new-document",
+      "route": {
+        "kind": "handler",
+        "handler": "onCreateDocument"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "n",
+        "code": "KeyN",
+        "display": "⌘N",
+        "accelerator": "CmdOrCtrl+N",
+        "requiresManualNativeAcceleratorQa": true
+      }
+    },
+    "fileQuickOpen": {
+      "id": "file-quick-open",
+      "route": {
+        "kind": "handler",
+        "handler": "onQuickOpen"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "p",
+        "code": "KeyP",
+        "display": "⌘P",
+        "accelerator": "CmdOrCtrl+P",
+        "requiresManualNativeAcceleratorQa": true
+      }
+    },
+    "fileSave": {
+      "id": "file-save",
+      "route": {
+        "kind": "handler",
+        "handler": "onSave"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "s",
+        "code": "KeyS",
+        "display": "⌘S",
+        "accelerator": "CmdOrCtrl+S",
+        "requiresManualNativeAcceleratorQa": true
+      }
+    },
+    "editUndo": {
+      "id": "edit-undo",
+      "route": {
+        "kind": "handler",
+        "handler": "onUndo"
+      },
+      "menuOwned": true,
+      "preferredShortcutQaMode": "renderer-shortcut-event",
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "z",
+        "code": "KeyZ",
+        "display": "⌘Z",
+        "accelerator": "CmdOrCtrl+Z",
+        "requiresManualNativeAcceleratorQa": true
+      }
+    },
+    "editRedo": {
+      "id": "edit-redo",
+      "route": {
+        "kind": "handler",
+        "handler": "onRedo"
+      },
+      "menuOwned": true,
+      "preferredShortcutQaMode": "renderer-shortcut-event",
+      "shortcut": {
+        "combo": "command-or-ctrl-shift",
+        "key": "z",
+        "code": "KeyZ",
+        "display": "⌘⇧Z",
+        "accelerator": "CmdOrCtrl+Shift+Z",
+        "requiresManualNativeAcceleratorQa": true
+      }
+    },
+    "editFindInDocument": {
+      "id": "edit-find-in-document",
+      "route": {
+        "kind": "handler",
+        "handler": "onFindInDocument"
+      },
+      "menuOwned": true,
+      "preferredShortcutQaMode": "renderer-shortcut-event",
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "f",
+        "code": "KeyF",
+        "display": "⌘F",
+        "accelerator": "CmdOrCtrl+F",
+        "requiresManualNativeAcceleratorQa": true
+      }
+    },
+    "editReplaceInDocument": {
+      "id": "edit-replace-in-document",
+      "route": {
+        "kind": "handler",
+        "handler": "onReplaceInDocument"
+      },
+      "menuOwned": true
+    },
+    "editFindInFolder": {
+      "id": "edit-find-in-folder",
+      "route": {
+        "kind": "handler",
+        "handler": "onSearch"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl-shift",
+        "key": "f",
+        "code": "KeyF",
+        "display": "⌘⇧F",
+        "accelerator": "CmdOrCtrl+Shift+F",
+        "requiresManualNativeAcceleratorQa": true
+      }
+    },
+    "editPastePlainText": {
+      "id": "edit-paste-plain-text",
+      "route": {
+        "kind": "handler",
+        "handler": "onPastePlainText"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl-shift",
+        "key": "v",
+        "code": "KeyV",
+        "display": "⌘⇧V",
+        "accelerator": "CmdOrCtrl+Shift+V",
+        "requiresManualNativeAcceleratorQa": true
+      }
+    },
+    "editToggleRawEditor": {
+      "id": "edit-toggle-raw-editor",
+      "route": {
+        "kind": "handler",
+        "handler": "onToggleRawEditor"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "\\",
+        "code": "Backslash",
+        "display": "⌘\\",
+        "accelerator": "CmdOrCtrl+\\",
+        "macosAlternateEvents": [
+          {
+            "key": "\\",
+            "altKey": true,
+            "ctrlKey": false,
+            "metaKey": true,
+            "shiftKey": true
+          }
+        ]
+      }
+    },
+    "editToggleDiff": {
+      "id": "edit-toggle-diff",
+      "route": {
+        "kind": "handler",
+        "handler": "onToggleDiff"
+      },
+      "menuOwned": true
+    },
+    "viewEditorOnly": {
+      "id": "view-editor-only",
+      "route": {
+        "kind": "view-mode",
+        "value": "editor-only"
+      },
+      "menuOwned": true
+    },
+    "viewEditorList": {
+      "id": "view-editor-list",
+      "route": {
+        "kind": "view-mode",
+        "value": "editor-list"
+      },
+      "menuOwned": true
+    },
+    "viewAll": {
+      "id": "view-all",
+      "route": {
+        "kind": "view-mode",
+        "value": "all"
+      },
+      "menuOwned": true
+    },
+    "viewToggleDocumentHistory": {
+      "id": "view-toggle-document-history",
+      "route": {
+        "kind": "handler",
+        "handler": "onToggleInspector"
+      },
+      "menuOwned": true,
+      "preferredShortcutQaMode": "renderer-shortcut-event",
+      "shortcut": {
+        "combo": "command-or-ctrl-shift",
+        "key": "i",
+        "code": "KeyI",
+        "display": "⌘⇧I",
+        "accelerator": "CmdOrCtrl+Shift+I"
+      }
+    },
+    "viewToggleAiChat": {
+      "id": "view-toggle-ai-chat",
+      "route": {
+        "kind": "handler",
+        "handler": "onToggleAIChat"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl-shift",
+        "key": "l",
+        "code": "KeyL",
+        "display": "⌘⇧L",
+        "accelerator": "CmdOrCtrl+Shift+L",
+        "requiresManualNativeAcceleratorQa": true
+      }
+    },
+    "viewToggleTableOfContents": {
+      "id": "view-toggle-table-of-contents",
+      "route": {
+        "kind": "handler",
+        "handler": "onToggleTableOfContents"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl-shift",
+        "key": "t",
+        "code": "KeyT",
+        "display": "⌘⇧T",
+        "accelerator": "CmdOrCtrl+Shift+T"
+      }
+    },
+    "viewCommandPalette": {
+      "id": "view-command-palette",
+      "route": {
+        "kind": "handler",
+        "handler": "onCommandPalette"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl-shift",
+        "key": "p",
+        "code": "KeyP",
+        "display": "⌘⇧P",
+        "accelerator": "CmdOrCtrl+Shift+P"
+      }
+    },
+    "viewZoomIn": {
+      "id": "view-zoom-in",
+      "route": {
+        "kind": "handler",
+        "handler": "onZoomIn"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "=",
+        "aliases": [
+          "+"
+        ],
+        "display": "⌘=",
+        "accelerator": "CmdOrCtrl+="
+      }
+    },
+    "viewZoomOut": {
+      "id": "view-zoom-out",
+      "route": {
+        "kind": "handler",
+        "handler": "onZoomOut"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "-",
+        "display": "⌘-",
+        "accelerator": "CmdOrCtrl+-"
+      }
+    },
+    "viewZoomReset": {
+      "id": "view-zoom-reset",
+      "route": {
+        "kind": "handler",
+        "handler": "onZoomReset"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "0",
+        "display": "⌘0",
+        "accelerator": "CmdOrCtrl+0"
+      }
+    },
+    "viewGoBack": {
+      "id": "view-go-back",
+      "route": {
+        "kind": "handler",
+        "handler": "onGoBack"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "ArrowLeft",
+        "code": "ArrowLeft",
+        "display": "⌘←",
+        "accelerator": "CmdOrCtrl+Left"
+      }
+    },
+    "viewGoForward": {
+      "id": "view-go-forward",
+      "route": {
+        "kind": "handler",
+        "handler": "onGoForward"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "ArrowRight",
+        "code": "ArrowRight",
+        "display": "⌘→",
+        "accelerator": "CmdOrCtrl+Right"
+      }
+    },
+    "goAllDocuments": {
+      "id": "go-all-documents",
+      "route": {
+        "kind": "filter",
+        "value": "all"
+      },
+      "menuOwned": true
+    },
+    "goChanges": {
+      "id": "go-changes",
+      "route": {
+        "kind": "filter",
+        "value": "changes"
+      },
+      "menuOwned": true
+    },
+    "documentDelete": {
+      "id": "document-delete",
+      "route": {
+        "kind": "active-tab-handler",
+        "handler": "onDeleteDocument"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "Backspace",
+        "aliases": [
+          "Delete"
+        ],
+        "display": "⌘⌫",
+        "accelerator": "CmdOrCtrl+Backspace"
+      }
+    },
+    "documentOpenInNewWindow": {
+      "id": "document-open-in-new-window",
+      "route": {
+        "kind": "handler",
+        "handler": "onOpenInNewWindow"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl-shift",
+        "key": "o",
+        "code": "KeyO",
+        "display": "⌘⇧O",
+        "accelerator": "CmdOrCtrl+Shift+O"
+      }
+    },
+    "documentExportPdf": {
+      "id": "document-export-pdf",
+      "route": {
+        "kind": "handler",
+        "handler": "onExportDocumentAsPdf"
+      },
+      "menuOwned": true
+    },
+    "documentRestoreDeleted": {
+      "id": "document-restore-deleted",
+      "route": {
+        "kind": "handler",
+        "handler": "onRestoreDeletedDocument"
+      },
+      "menuOwned": true
+    },
+    "folderOpen": {
+      "id": "folder-open",
+      "route": {
+        "kind": "handler",
+        "handler": "onOpenFolder"
+      },
+      "menuOwned": true
+    },
+    "folderRemove": {
+      "id": "folder-remove",
+      "route": {
+        "kind": "handler",
+        "handler": "onRemoveActiveFolder"
+      },
+      "menuOwned": true
+    },
+    "gitAddRemote": {
+      "id": "git-add-remote",
+      "route": {
+        "kind": "handler",
+        "handler": "onAddRemote"
+      },
+      "menuOwned": true
+    },
+    "gitCommitPush": {
+      "id": "git-commit-push",
+      "route": {
+        "kind": "handler",
+        "handler": "onCommitPush"
+      },
+      "menuOwned": true
+    },
+    "gitPull": {
+      "id": "git-pull",
+      "route": {
+        "kind": "handler",
+        "handler": "onPull"
+      },
+      "menuOwned": true
+    },
+    "gitResolveConflicts": {
+      "id": "git-resolve-conflicts",
+      "route": {
+        "kind": "handler",
+        "handler": "onResolveConflicts"
+      },
+      "menuOwned": true
+    },
+    "gitViewChanges": {
+      "id": "git-view-changes",
+      "route": {
+        "kind": "handler",
+        "handler": "onViewChanges"
+      },
+      "menuOwned": true
+    },
+    "aiInstallMcp": {
+      "id": "ai-install-mcp",
+      "route": {
+        "kind": "handler",
+        "handler": "onInstallMcp"
+      },
+      "menuOwned": true
+    },
+    "folderReload": {
+      "id": "folder-reload",
+      "route": {
+        "kind": "handler",
+        "handler": "onReloadFolder"
+      },
+      "menuOwned": true
+    },
+    "viewToggleSidebar": {
+      "id": "view-toggle-sidebar",
+      "route": {
+        "kind": "handler",
+        "handler": "onToggleSidebar"
+      },
+      "menuOwned": true
+    },
+    "fileReveal": {
+      "id": "file-reveal",
+      "route": {
+        "kind": "handler",
+        "handler": "onRevealActiveFile"
+      },
+      "menuOwned": true
+    },
+    "fileCopyPath": {
+      "id": "file-copy-path",
+      "route": {
+        "kind": "handler",
+        "handler": "onCopyActiveFilePath"
+      },
+      "menuOwned": true
+    },
+    "gitInitialize": {
+      "id": "git-initialize",
+      "route": {
+        "kind": "handler",
+        "handler": "onInitializeGit"
+      },
+      "menuOwned": true
+    },
+    "helpFeedback": {
+      "id": "help-feedback",
+      "route": {
+        "kind": "handler",
+        "handler": "onOpenFeedback"
+      },
+      "menuOwned": true
+    },
+    "editCut": {
+      "id": "edit-cut",
+      "route": {
+        "kind": "clipboard",
+        "value": "cut"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "x",
+        "code": "KeyX",
+        "display": "⌘X",
+        "accelerator": "CmdOrCtrl+X"
+      }
+    },
+    "editCopy": {
+      "id": "edit-copy",
+      "route": {
+        "kind": "clipboard",
+        "value": "copy"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "c",
+        "code": "KeyC",
+        "display": "⌘C",
+        "accelerator": "CmdOrCtrl+C"
+      }
+    },
+    "editPaste": {
+      "id": "edit-paste",
+      "route": {
+        "kind": "clipboard",
+        "value": "paste"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "v",
+        "code": "KeyV",
+        "display": "⌘V",
+        "accelerator": "CmdOrCtrl+V"
+      }
+    },
+    "editSelectAll": {
+      "id": "edit-select-all",
+      "route": {
+        "kind": "clipboard",
+        "value": "selectAll"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "a",
+        "code": "KeyA",
+        "display": "⌘A",
+        "accelerator": "CmdOrCtrl+A"
+      }
+    },
+    "paragraph_paragraph": {
+      "id": "paragraph-paragraph",
+      "route": {
+        "kind": "editor",
+        "value": "paragraph"
+      },
+      "menuOwned": true
+    },
+    "paragraph_heading-1": {
+      "id": "paragraph-heading-1",
+      "route": {
+        "kind": "editor",
+        "value": "heading-1"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "1",
+        "code": "Digit1",
+        "display": "⌘1",
+        "accelerator": "CmdOrCtrl+1"
+      }
+    },
+    "paragraph_heading-2": {
+      "id": "paragraph-heading-2",
+      "route": {
+        "kind": "editor",
+        "value": "heading-2"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "2",
+        "code": "Digit2",
+        "display": "⌘2",
+        "accelerator": "CmdOrCtrl+2"
+      }
+    },
+    "paragraph_heading-3": {
+      "id": "paragraph-heading-3",
+      "route": {
+        "kind": "editor",
+        "value": "heading-3"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "3",
+        "code": "Digit3",
+        "display": "⌘3",
+        "accelerator": "CmdOrCtrl+3"
+      }
+    },
+    "paragraph_heading-4": {
+      "id": "paragraph-heading-4",
+      "route": {
+        "kind": "editor",
+        "value": "heading-4"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "4",
+        "code": "Digit4",
+        "display": "⌘4",
+        "accelerator": "CmdOrCtrl+4"
+      }
+    },
+    "paragraph_heading-5": {
+      "id": "paragraph-heading-5",
+      "route": {
+        "kind": "editor",
+        "value": "heading-5"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "5",
+        "code": "Digit5",
+        "display": "⌘5",
+        "accelerator": "CmdOrCtrl+5"
+      }
+    },
+    "paragraph_heading-6": {
+      "id": "paragraph-heading-6",
+      "route": {
+        "kind": "editor",
+        "value": "heading-6"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "6",
+        "code": "Digit6",
+        "display": "⌘6",
+        "accelerator": "CmdOrCtrl+6"
+      }
+    },
+    "paragraph_bullet-list": {
+      "id": "paragraph-bullet-list",
+      "route": {
+        "kind": "editor",
+        "value": "bullet-list"
+      },
+      "menuOwned": true
+    },
+    "paragraph_numbered-list": {
+      "id": "paragraph-numbered-list",
+      "route": {
+        "kind": "editor",
+        "value": "numbered-list"
+      },
+      "menuOwned": true
+    },
+    "paragraph_checklist": {
+      "id": "paragraph-checklist",
+      "route": {
+        "kind": "editor",
+        "value": "checklist"
+      },
+      "menuOwned": true
+    },
+    "paragraph_quote": {
+      "id": "paragraph-quote",
+      "route": {
+        "kind": "editor",
+        "value": "quote"
+      },
+      "menuOwned": true
+    },
+    "paragraph_code-block": {
+      "id": "paragraph-code-block",
+      "route": {
+        "kind": "editor",
+        "value": "code-block"
+      },
+      "menuOwned": true
+    },
+    "format_bold": {
+      "id": "format-bold",
+      "route": {
+        "kind": "editor",
+        "value": "bold"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "b",
+        "code": "KeyB",
+        "display": "⌘B",
+        "accelerator": "CmdOrCtrl+B"
+      }
+    },
+    "format_italic": {
+      "id": "format-italic",
+      "route": {
+        "kind": "editor",
+        "value": "italic"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "i",
+        "code": "KeyI",
+        "display": "⌘I",
+        "accelerator": "CmdOrCtrl+I"
+      }
+    },
+    "format_strike": {
+      "id": "format-strike",
+      "route": {
+        "kind": "editor",
+        "value": "strike"
+      },
+      "menuOwned": true
+    },
+    "format_code": {
+      "id": "format-code",
+      "route": {
+        "kind": "editor",
+        "value": "code"
+      },
+      "menuOwned": true
+    },
+    "format_link": {
+      "id": "format-link",
+      "route": {
+        "kind": "editor",
+        "value": "link"
+      },
+      "menuOwned": true,
+      "shortcut": {
+        "combo": "command-or-ctrl",
+        "key": "k",
+        "code": "KeyK",
+        "display": "⌘K",
+        "accelerator": "CmdOrCtrl+K"
+      }
+    },
+    "format_clear": {
+      "id": "format-clear",
+      "route": {
+        "kind": "editor",
+        "value": "clear"
+      },
+      "menuOwned": true
+    },
+    "fileRename": {
+      "id": "file-rename",
+      "route": {
+        "kind": "editor",
+        "value": "rename"
+      },
+      "menuOwned": true
+    },
+    "paragraph_table": {
+      "id": "paragraph-table",
+      "route": {
+        "kind": "editor",
+        "value": "table"
+      },
+      "menuOwned": true
+    },
+    "paragraph_divider": {
+      "id": "paragraph-divider",
+      "route": {
+        "kind": "editor",
+        "value": "divider"
+      },
+      "menuOwned": true
+    }
+  },
+  "menus": [
+    {
+      "label": "File",
+      "items": [
+        {
+          "kind": "command",
+          "command": "fileNewDocument",
+          "label": "document.new"
+        },
+        {
+          "kind": "command",
+          "command": "fileOpenDocument",
+          "label": "document.open"
+        },
+        {
+          "kind": "command",
+          "command": "folderOpen",
+          "label": "document.openFolder"
+        },
+        {
+          "kind": "command",
+          "command": "fileQuickOpen",
+          "label": "Quick Open"
+        },
+        {
+          "kind": "separator"
+        },
+        {
+          "kind": "command",
+          "command": "fileSave",
+          "label": "Save"
+        },
+        {
+          "kind": "command",
+          "command": "fileSaveAs",
+          "label": "document.saveAs"
+        },
+        {
+          "kind": "separator"
+        },
+        {
+          "kind": "command",
+          "command": "fileRename",
+          "label": "editor.filename.rename"
+        },
+        {
+          "kind": "command",
+          "command": "fileReveal",
+          "label": "editor.toolbar.revealFile"
+        },
+        {
+          "kind": "command",
+          "command": "fileCopyPath",
+          "label": "editor.toolbar.copyFilePath"
+        },
+        {
+          "kind": "command",
+          "command": "documentOpenInNewWindow",
+          "label": "Open in New Window"
+        },
+        {
+          "kind": "separator"
+        },
+        {
+          "kind": "command",
+          "command": "documentExportPdf",
+          "label": "document.menu.exportPdf"
+        },
+        {
+          "kind": "separator"
+        },
+        {
+          "kind": "command",
+          "command": "fileCloseTab",
+          "label": "document.closeTab"
+        },
+        {
+          "kind": "command",
+          "command": "documentDelete",
+          "label": "document.delete"
+        },
+        {
+          "kind": "command",
+          "command": "folderRemove",
+          "label": "document.menu.removeFolder"
+        }
+      ]
+    },
+    {
+      "label": "Edit",
+      "items": [
+        {
+          "kind": "command",
+          "command": "editUndo",
+          "label": "Undo"
+        },
+        {
+          "kind": "command",
+          "command": "editRedo",
+          "label": "Redo"
+        },
+        {
+          "kind": "separator"
+        },
+        {
+          "kind": "command",
+          "command": "editCut",
+          "label": "document.menu.cut"
+        },
+        {
+          "kind": "command",
+          "command": "editCopy",
+          "label": "document.menu.copy"
+        },
+        {
+          "kind": "command",
+          "command": "editPaste",
+          "label": "document.menu.paste"
+        },
+        {
+          "kind": "command",
+          "command": "editPastePlainText",
+          "label": "Paste without Formatting"
+        },
+        {
+          "kind": "command",
+          "command": "editSelectAll",
+          "label": "document.menu.selectAll"
+        },
+        {
+          "kind": "separator"
+        },
+        {
+          "kind": "command",
+          "command": "editFindInDocument",
+          "label": "editor.find.findLabel",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "editReplaceInDocument",
+          "label": "editor.find.replaceLabel",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "editFindInFolder",
+          "label": "document.menu.searchFolder"
+        }
+      ]
+    },
+    {
+      "label": "Paragraph",
+      "items": [
+        {
+          "kind": "command",
+          "command": "paragraph_paragraph",
+          "label": "editor.blockType.paragraph",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "paragraph_heading-1",
+          "label": "editor.blockType.heading1",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "paragraph_heading-2",
+          "label": "editor.blockType.heading2",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "paragraph_heading-3",
+          "label": "editor.blockType.heading3",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "paragraph_heading-4",
+          "label": "editor.blockType.heading4",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "paragraph_heading-5",
+          "label": "editor.blockType.heading5",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "paragraph_heading-6",
+          "label": "editor.blockType.heading6",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "paragraph_bullet-list",
+          "label": "editor.blockType.bulletList",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "paragraph_numbered-list",
+          "label": "editor.blockType.numberedList",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "paragraph_checklist",
+          "label": "editor.blockType.checklist",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "paragraph_quote",
+          "label": "editor.blockType.quote",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "paragraph_code-block",
+          "label": "editor.blockType.codeBlock",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "paragraph_table",
+          "label": "document.menu.table",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "paragraph_divider",
+          "label": "document.menu.divider",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "label": "Format",
+      "items": [
+        {
+          "kind": "command",
+          "command": "format_bold",
+          "label": "document.menu.bold",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "format_italic",
+          "label": "document.menu.italic",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "format_strike",
+          "label": "document.menu.strike",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "format_code",
+          "label": "document.menu.code",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "format_link",
+          "label": "document.menu.link",
+          "enabled": false
+        },
+        {
+          "kind": "command",
+          "command": "format_clear",
+          "label": "document.menu.clear",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "label": "View",
+      "items": [
+        {
+          "kind": "command",
+          "command": "viewToggleSidebar",
+          "label": "document.files",
+          "checkable": true
+        },
+        {
+          "kind": "command",
+          "command": "editToggleRawEditor",
+          "label": "document.mode.source",
+          "checkable": true
+        },
+        {
+          "kind": "command",
+          "command": "viewToggleTableOfContents",
+          "label": "document.menu.outline",
+          "checkable": true
+        },
+        {
+          "kind": "command",
+          "command": "viewToggleDocumentHistory",
+          "label": "document.history",
+          "checkable": true
+        },
+        {
+          "kind": "command",
+          "command": "viewToggleAiChat",
+          "label": "Toggle AI Panel",
+          "checkable": true
+        },
+        {
+          "kind": "separator"
+        },
+        {
+          "kind": "command",
+          "command": "viewZoomIn",
+          "label": "Zoom In"
+        },
+        {
+          "kind": "command",
+          "command": "viewZoomOut",
+          "label": "Zoom Out"
+        },
+        {
+          "kind": "command",
+          "command": "viewZoomReset",
+          "label": "Actual Size"
+        },
+        {
+          "kind": "separator"
+        },
+        {
+          "kind": "command",
+          "command": "viewGoBack",
+          "label": "Go Back"
+        },
+        {
+          "kind": "command",
+          "command": "viewGoForward",
+          "label": "Go Forward"
+        },
+        {
+          "kind": "separator"
+        },
+        {
+          "kind": "command",
+          "command": "viewCommandPalette",
+          "label": "Command Palette"
+        }
+      ]
+    },
+    {
+      "label": "Git",
+      "items": [
+        {
+          "kind": "command",
+          "command": "gitInitialize",
+          "label": "document.menu.initializeGit"
+        },
+        {
+          "kind": "separator"
+        },
+        {
+          "kind": "command",
+          "command": "gitViewChanges",
+          "label": "View Pending Changes"
+        },
+        {
+          "kind": "command",
+          "command": "editToggleDiff",
+          "label": "document.menu.diff",
+          "checkable": true
+        },
+        {
+          "kind": "command",
+          "command": "documentRestoreDeleted",
+          "label": "document.menu.restore",
+          "enabled": false
+        },
+        {
+          "kind": "separator"
+        },
+        {
+          "kind": "command",
+          "command": "gitCommitPush",
+          "label": "Commit & Push"
+        },
+        {
+          "kind": "command",
+          "command": "gitPull",
+          "label": "Pull from Remote"
+        },
+        {
+          "kind": "command",
+          "command": "gitResolveConflicts",
+          "label": "Resolve Conflicts",
+          "enabled": false
+        },
+        {
+          "kind": "separator"
+        },
+        {
+          "kind": "command",
+          "command": "gitAddRemote",
+          "label": "Add Remote…",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "label": "Help",
+      "items": [
+        {
+          "kind": "command",
+          "command": "helpFeedback",
+          "label": "document.menu.feedback"
+        }
+      ]
+    }
+  ],
+  "appMenu": [
+    {
+      "kind": "command",
+      "command": "appSettings",
+      "label": "document.menu.settings"
+    },
+    {
+      "kind": "command",
+      "command": "aiInstallMcp",
+      "label": "Set Up External AI Tools…"
+    }
+  ],
+  "menuStateGroups": {
+    "documentDependent": [
+      {
+        "command": "fileSave"
+      },
+      {
+        "command": "documentDelete"
+      },
+      {
+        "command": "editToggleRawEditor"
+      },
+      {
+        "command": "editToggleDiff"
+      },
+      {
+        "command": "viewToggleTableOfContents"
+      },
+      {
+        "command": "documentOpenInNewWindow"
+      },
+      {
+        "command": "documentExportPdf"
+      },
+      {
+        "command": "fileSaveAs"
+      },
+      {
+        "command": "fileCloseTab"
+      },
+      {
+        "command": "fileReveal"
+      },
+      {
+        "command": "fileCopyPath"
+      }
+    ],
+    "editorFindDependent": [
+      {
+        "command": "editFindInDocument"
+      },
+      {
+        "command": "editReplaceInDocument"
+      }
+    ],
+    "documentListSearchDependent": [],
+    "restoreDeletedDependent": [
+      {
+        "command": "documentRestoreDeleted"
+      }
+    ],
+    "gitCommitDependent": [
+      {
+        "command": "gitCommitPush"
+      }
+    ],
+    "gitConflictDependent": [
+      {
+        "command": "gitResolveConflicts"
+      }
+    ],
+    "gitNoRemoteDependent": [
+      {
+        "command": "gitAddRemote"
+      }
+    ]
+  }
+}

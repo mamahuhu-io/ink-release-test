@@ -1,0 +1,26 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { localeForPath } from '../../lib/i18n.mjs';
+import { documents, sections } from '../../lib/documents.mjs';
+import DocSearch from '../DocSearch';
+import RepositoryLink from '../RepositoryLink.astro';
+const { lang, href } = localeForPath(Astro.url.pathname);
+const en = lang === 'en';
+const { page } = Astro.props;
+const { slug } = Astro.params;
+const { Content, getHeadings } = page;
+const headings = getHeadings();
+const title = headings.find(heading => heading.depth === 1)?.text || 'Ink';
+const nav = documents(lang);
+const translatedHeadings = documents(en ? 'zh' : 'en').find(item => item.slug === slug)?.page.getHeadings() ?? [];
+const alternateHeadings = headings.map((heading, index) => [heading.slug, translatedHeadings[index]?.slug]).filter(([, target]) => target);
+---
+<Layout title={title} active="docs" alternateHeadings={alternateHeadings}><main id="main" class="wrap docs-layout">
+  <aside class="docs-sidebar"><a class="back-link" href={href('/docs/')}>{en ? '← All guides' : '← 使用文档'}</a><details class="doc-directory" open><summary>{en ? 'Documentation' : '文档目录'}</summary><nav aria-label={en ? 'Documentation' : '文档目录'}>{sections.map(section => <Fragment key={section.id}><div class="doc-section"><h2>{section[lang]}</h2>{nav.filter(item => item.slug.startsWith(`${section.id}/`)).map(item => <Fragment key={item.slug}><a href={href(`/docs/${item.slug}/`)} aria-current={Astro.url.pathname === href(`/docs/${item.slug}/`) ? 'page' : undefined}>{item.title}</a></Fragment>)}</div></Fragment>)}</nav></details></aside>
+  <article class="prose" lang={en ? 'en' : 'zh-CN'}><DocSearch lang={lang} client:load /><noscript><p>{en ? 'Search requires JavaScript. You can still browse all guides from the navigation.' : '搜索需要 JavaScript；你仍可通过目录阅读全部文档。'}</p></noscript><div class="eyebrow">{en ? 'INK / USER GUIDE' : 'INK / 使用指南'}</div><Content />{slug === 'reference/contribute' && <RepositoryLink placement="contribute" class="text-link" label={en ? 'View Ink on GitHub' : '在 GitHub 查看 Ink 源码'} />}<div class="article-bottom"><a href={href('/docs/')}>{en ? '← Back to guides' : '← 返回文档首页'}</a><span>{en ? 'Local preview · English' : '本地预览 · 简体中文'}</span></div></article>
+  <aside class="toc"><span>{en ? 'ON THIS PAGE' : '本页内容'}</span>{headings.filter(heading => heading.depth === 2).map(heading => <Fragment key={heading.slug}><a href={`#${heading.slug}`}>{heading.text}</a></Fragment>)}</aside>
+</main></Layout>
+<script>
+  import { mountResponsiveDirectory } from '../../lib/mobile-layout.mjs';
+  mountResponsiveDirectory(document.querySelector('.doc-directory'), window.matchMedia('(max-width: 700px)'));
+</script>

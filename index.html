@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      const isResizeObserverLoopMessage = (message) => (
+        typeof message === 'string'
+        && (
+          message.indexOf('ResizeObserver loop completed with undelivered notifications') !== -1
+          || message.indexOf('ResizeObserver loop limit exceeded') !== -1
+        )
+      );
+
+      const preventResizeObserverLoopError = (event) => {
+        if (isResizeObserverLoopMessage(event.message)) {
+          event.preventDefault();
+        }
+      };
+
+      const preventResizeObserverLoopRejection = (event) => {
+        const reason = event.reason && (event.reason.stack || event.reason.message || String(event.reason));
+        if (isResizeObserverLoopMessage(reason)) {
+          event.preventDefault();
+        }
+      };
+
+      const markAiWorkspaceWindow = () => {
+        try {
+          if (new URLSearchParams(window.location.search).get('window') === 'ai-workspace') {
+            document.documentElement.classList.add('ai-workspace-native-window');
+          }
+        } catch {
+          // Leave the normal app chrome untouched if URL parsing is unavailable.
+        }
+      };
+
+      window.addEventListener('error', preventResizeObserverLoopError);
+      window.addEventListener('unhandledrejection', preventResizeObserverLoopRejection);
+      markAiWorkspaceWindow();
+    </script>
+    <style>
+      /* Critical pre-bundle shell: index.html owns this structure/style so the
+         Tauri WebView can paint app chrome before the React chunk loads. */
+      :root {
+        color-scheme: light;
+        background: var(--surface-app, #FFFFFF);
+        color: var(--text-primary, #37352F);
+        --startup-surface-app: var(--surface-app, #FFFFFF);
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        background: var(--surface-app, #1F1E1B);
+        color: var(--text-primary, #E6E1D8);
+        --startup-surface-app: var(--surface-app, #1F1E1B);
+      }
+      html,
+      body,
+      #root {
+        height: 100%;
+        width: 100%;
+      }
+      body {
+        background: inherit;
+        color: inherit;
+        margin: 0;
+        overflow: hidden;
+      }
+      .startup-shell-fallback {
+        background: var(--startup-surface-app);
+        display: grid;
+        place-items: center;
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+        width: 100%;
+      }
+      .startup-shell-fallback__mark {
+        height: auto;
+        width: 64px;
+      }
+      .startup-shell-fallback__mark--dark {
+        display: none;
+      }
+      :root[data-theme="dark"] .startup-shell-fallback__mark--light {
+        display: none;
+      }
+      :root[data-theme="dark"] .startup-shell-fallback__mark--dark {
+        display: block;
+      }
+      .startup-loading-hint {
+        visibility: hidden;
+        animation: startup-hint-reveal 0s 400ms forwards;
+      }
+      @keyframes startup-hint-reveal {
+        to { visibility: visible; }
+      }
+      :root.ai-workspace-native-window .startup-shell-fallback {
+        display: none;
+      }
+      :root.ai-workspace-native-window,
+      :root.ai-workspace-native-window body {
+        background: transparent;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        width: 100%;
+      }
+      :root.ai-workspace-native-window body {
+        box-sizing: border-box;
+        padding: 20px;
+      }
+      :root.ai-workspace-native-window #root {
+        background: #FFFFFF;
+        border: 1px solid #E9E9E7;
+        border-radius: 12px;
+        box-sizing: border-box;
+        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(15, 23, 42, 0.10);
+        height: 100%;
+        overflow: hidden;
+        width: 100%;
+      }
+      :root.ai-workspace-native-window[data-theme="dark"] #root {
+        background: #1F1E1B;
+        border-color: #34322D;
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.30), 0 1px 4px rgba(0, 0, 0, 0.22);
+      }
+    </style>
+    <title>Ink</title>
+  </head>
+  <body>
+    <script>
+      (() => {
+        var key = 'ink:theme';
+        var systemDarkQuery = '(prefers-color-scheme: dark)';
+        function normalizeTheme(value) {
+          return value === 'dark' || value === 'light' || value === 'system' ? value : null;
+        }
+        function prefersDarkTheme() {
+          try {
+            return typeof window.matchMedia === 'function' && window.matchMedia(systemDarkQuery).matches;
+          } catch {
+            return false;
+          }
+        }
+        function resolveTheme(value) {
+          var mode = normalizeTheme(value) || 'light';
+          return mode === 'system' ? (prefersDarkTheme() ? 'dark' : 'light') : mode;
+        }
+        function applyTheme(value) {
+          var mode = resolveTheme(value);
+          document.documentElement.setAttribute('data-theme', mode);
+          document.documentElement.classList.toggle('dark', mode === 'dark');
+          try {
+            var cached = JSON.parse(localStorage.getItem('ink:theme-cache') || 'null');
+            if (cached && cached.schemaVersion === 1) {
+              Object.entries(cached[mode] || {}).slice(0, 160).forEach(function (entry) {
+                var token = entry[0], color = entry[1];
+                if (/^(surface|text|border|state|accent|feedback|syntax|diff|editor)-[a-z-]+$/.test(token)
+                    && typeof color === 'string' && /^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(color)) {
+                  document.documentElement.style.setProperty('--' + token, color);
+                }
+              });
+            }
+          } catch { /* Invalid cached themes fall back to the built-in startup colors. */ }
+        }
+        var mode;
+        try {
+          mode = normalizeTheme(localStorage.getItem(key));
+          applyTheme(mode);
+        } catch {
+          applyTheme('light');
+        }
+      })();
+    </script>
+    <script>
+      const readyEventName = 'ink:frontend-ready';
+      const reloadAttemptKey = 'ink:startup-reload-attempted';
+      const startupTimeoutMs = 10000;
+      const isTauri = '__TAURI__' in window || '__TAURI_INTERNALS__' in window;
+
+      const hasReloadAttempted = () => {
+        try {
+          return sessionStorage.getItem(reloadAttemptKey) === '1';
+        } catch {
+          return true;
+        }
+      };
+
+      const markReloadAttempted = () => {
+        try {
+          sessionStorage.setItem(reloadAttemptKey, '1');
+          return true;
+        } catch {
+          return false;
+        }
+      };
+
+      const clearReloadAttempt = () => {
+        try {
+          sessionStorage.removeItem(reloadAttemptKey);
+        } catch {
+          // Storage can be unavailable in hardened WebView/privacy modes.
+        }
+      };
+
+      const reloadIfFrontendStalls = () => {
+        if (window.__inkFrontendReady === true) return;
+        if (hasReloadAttempted()) return;
+        if (!markReloadAttempted()) return;
+
+        window.location.reload();
+      };
+
+      if (isTauri) {
+        window.addEventListener(readyEventName, clearReloadAttempt, { once: true });
+        window.setTimeout(reloadIfFrontendStalls, startupTimeoutMs);
+      }
+    </script>
+    <div id="root">
+      <div id="ink-boot-shell" class="startup-shell-fallback" data-testid="startup-shell-fallback" aria-hidden="true">
+        <img class="startup-shell-fallback__mark startup-shell-fallback__mark--light" src="/src/assets/ink-icon.svg" width="64" height="64" alt="" />
+        <img class="startup-shell-fallback__mark startup-shell-fallback__mark--dark" src="/src/assets/ink-icon-dark.svg" width="64" height="64" alt="" />
+      </div>
+    </div>
+    <script>
+      (() => {
+        var bootShell = document.getElementById('ink-boot-shell');
+        window.__inkStartupShellFallbackNode = bootShell ? bootShell.cloneNode(true) : null;
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

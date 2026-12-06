@@ -1,0 +1,7 @@
+---
+import { githubUrl } from '../lib/site-config.mjs';
+import { language } from '../lib/i18n.mjs';
+const en = language(Astro.url.pathname) === 'en';
+const { label = 'GitHub', class: className = '', placement } = Astro.props;
+---
+{githubUrl && <a href={githubUrl} class:list={['repository-link', className]} data-repository-link={placement} target="_blank" rel="noopener noreferrer" aria-label={`${label}${en ? ' (opens in a new tab)' : '（在新标签页打开）'}`}><span>{label}</span><span aria-hidden="true">↗</span></a>}

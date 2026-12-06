@@ -1,0 +1,5 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Ink Dev",
+  "identifier": "io.mamahuhu.ink.dev"
+}

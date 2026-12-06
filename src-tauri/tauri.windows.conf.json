@@ -1,0 +1,9 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "bundle": {
+    "icon": [
+      "icons/windows/light/runtime-512.png",
+      "icons/icon.ico"
+    ]
+  }
+}

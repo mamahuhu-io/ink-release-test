@@ -1,0 +1,42 @@
+#!/bin/sh
+# Pre-push: run the documented public checks. CI is authoritative.
+set -e
+
+ensure_node_tooling() {
+  if command -v node >/dev/null 2>&1 && command -v pnpm >/dev/null 2>&1; then
+    return 0
+  fi
+
+  NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+  if [ -s "$NVM_DIR/nvm.sh" ]; then
+    . "$NVM_DIR/nvm.sh" --no-use
+    nvm use --silent node >/dev/null 2>&1 || true
+  fi
+
+  if ! command -v node >/dev/null 2>&1 || ! command -v pnpm >/dev/null 2>&1; then
+    echo "node and pnpm are required before pushing" >&2
+    exit 1
+  fi
+}
+
+ensure_node_tooling
+
+echo "Running Ink pre-push checks..."
+pnpm lint
+pnpm exec tsc --noEmit
+pnpm test
+pnpm test:coverage
+
+BASE=$(git rev-parse --verify origin/main 2>/dev/null || git rev-list --max-parents=0 HEAD)
+if git diff --name-only "$BASE" HEAD | grep -q '^src-tauri/'; then
+  cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+  cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
+  cargo test --manifest-path src-tauri/Cargo.toml
+  if command -v cargo-llvm-cov >/dev/null 2>&1; then
+    cargo llvm-cov --manifest-path src-tauri/Cargo.toml --no-clean --fail-under-lines 85
+  else
+    echo "cargo-llvm-cov not found; Rust coverage runs in CI."
+  fi
+fi
+
+echo "Pre-push checks passed"

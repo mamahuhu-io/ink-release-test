@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import { localeForPath } from '../lib/i18n.mjs';
+import { locales, localizedPath } from '../lib/locale-routing.mjs';
+import MobileNav from '../components/MobileNav';
+import RepositoryLink from '../components/RepositoryLink.astro';
+const { lang, href } = localeForPath(Astro.url.pathname);
+const en = lang === 'en';
+const { title = en ? 'Let ideas find their flow.' : '让想法，自然成文。', active = 'home', description = en ? 'Ink is a local-first Markdown writing space. Your files, your thoughts, your pace.' : 'Ink，本地优先的 Markdown 写作空间。让文件、写作与思考，自然相连。' } = Astro.props;
+const links = [['/', en ? 'Home' : '首页', 'home'], ['/features/', en ? 'Features' : '功能', 'features'], ['/themes/', en ? 'Themes' : '主题', 'themes'], ['/docs/', en ? 'Guides' : '使用文档', 'docs']];
+const sharedAnchors = [['main', 'main'], ...(localizedPath(Astro.url.pathname, 'en') === '/' ? ['features', 'themes', 'themes-title'].map(id => [id, id]) : [])];
+const { alternateHeadings = sharedAnchors } = Astro.props;
+const alternate = Astro.url.pathname === '/404.html' ? '/zh/' : localizedPath(Astro.url.pathname, en ? 'zh' : 'en');
+---
+<!doctype html>
+<html lang={en ? 'en' : 'zh-CN'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#f8f9fc" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>{title} · Ink</title>
+    {Astro.url.pathname !== '/404.html' && <>
+      {locales.map(locale => <Fragment key={locale.code}><link rel="alternate" hreflang={locale.htmlLang} href={localizedPath(Astro.url.pathname, locale.code)} /></Fragment>)}
+      <link rel="alternate" hreflang="x-default" href={localizedPath(Astro.url.pathname, 'en')} />
+    </>}
+  </head>
+  <body>
+    <a class="skip" href="#main">{en ? 'Skip to content' : '跳至正文'}</a>
+    <header class="header">
+      <nav class="nav wrap" aria-label={en ? 'Main navigation' : '主导航'}>
+        <a class="brand" href={href('/')} aria-label={en ? 'Ink home' : 'Ink 首页'}><img src="/assets/ink-icon.svg" alt="" width="64" height="64" /><span>Ink<span class="brand-dot">.</span></span></a>
+        <div class="nav-links">{links.map(([url, label, key]) => <Fragment key={key}><a href={href(url)} aria-current={active === key ? 'page' : undefined}>{label}</a></Fragment>)}</div>
+        <div class="nav-actions"><a class="language-switch" href={alternate} data-heading-pairs={JSON.stringify(alternateHeadings)} lang={en ? 'zh-CN' : 'en'} hreflang={en ? 'zh-CN' : 'en'} aria-label={en ? '切换至中文' : 'Switch to English'}>{en ? '中文' : 'EN'}</a><a class="nav-download" href={href('/download/')} aria-current={active === 'download' ? 'page' : undefined}>{en ? 'Get Ink' : '获取 Ink'} <span aria-hidden="true">↗</span></a><div class="mobile-nav-host"><MobileNav lang={lang} links={links.filter(([, , key]) => key !== 'home').map(([url, label, key]) => ({ href: href(url), label, current: active === key }))} download={{ href: href('/download/'), label: en ? 'Get Ink' : '获取 Ink', current: Astro.url.pathname === href('/download/') }} client:load /></div></div>
+      </nav>
+    </header>
+    <slot />
+    <footer class="footer wrap">
+      <div class="footer-top"><div><a class="brand" href={href('/')}>Ink<span class="brand-dot">.</span></a><p>{en ? 'Room for your words. A home for your ideas.' : '为文字留白，为想法留一个家。'}</p></div><div class="footer-links"><RepositoryLink placement="footer" /><a href={href('/features/')}>{en ? 'Explore features' : '探索功能'}</a><a href={href('/themes/')}>{en ? 'Themes' : '主题'}</a><a href={href('/docs/')}>{en ? 'Guides' : '使用文档'}</a><a href={href('/download/')}>{en ? 'Download & install' : '下载与安装'}</a></div></div>
+      <div class="footer-bottom"><span>© {new Date().getFullYear()} Ink · mamahuhu</span><span>Local first. Yours always.</span><span>{en ? 'Derived from Tolaria' : '源自 Tolaria'} · AGPL-3.0-or-later</span></div>
+    </footer>
+  </body>
+</html>
+
+<script>
+  import { mountLanguageSwitch } from '../lib/language-switch.mjs';
+  const link = document.querySelector('.language-switch');
+  if (link) mountLanguageSwitch(link, window, JSON.parse(link.getAttribute('data-heading-pairs') ?? '[]'));
+</script>

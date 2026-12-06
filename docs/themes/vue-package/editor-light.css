@@ -1,0 +1,44 @@
+.ink-content .ink-heading[data-level="2"] {
+  border-bottom: 1px solid #dddddd;
+}
+
+.ink-content .ink-heading[data-level="2"] .ink-link,
+.ink-content .ink-heading[data-level="3"] .ink-link {
+  color: #34495e;
+}
+
+.ink-content .ink-quote {
+  color: #777777;
+  padding: 10px 15px;
+}
+
+.ink-content .ink-inline-code {
+  color: #e96900;
+  background-color: #f8f8f8;
+  font-size: 14.72px;
+  font-weight: 400;
+}
+
+.ink-content .ink-code-block {
+  background-color: #f8f8f8;
+  border: 1px solid #f4f4f4;
+  font-weight: 400;
+}
+
+.ink-content .ink-table th,
+.ink-content .ink-table td {
+  border: 1px solid #dfe2e5;
+}
+
+.ink-content .ink-table th {
+  background-color: #f2f2f2;
+  border-bottom: 0 none;
+}
+
+.ink-content .ink-table tbody tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.ink-content .ink-divider {
+  border-color: #e7e7e7;
+}

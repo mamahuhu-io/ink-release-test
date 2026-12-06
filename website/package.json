@@ -1,0 +1,20 @@
+{
+  "name": "ink-website-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4325",
+    "build": "astro build",
+    "test": "node --test src/lib/search.test.mjs src/lib/mobile-layout.test.mjs src/lib/mobile-menu.test.mjs src/lib/language-switch.test.mjs src/lib/preview-markdown.test.mjs src/lib/site-config.test.mjs src/lib/locale-routing.test.mjs",
+    "test:ui": "../node_modules/.bin/vitest run --config vitest.config.mjs",
+    "check": "npm test && npm run test:ui && astro build && python3 scripts/check-built.py && node scripts/audit-theme-flows.mjs && node scripts/audit-locale-migration.mjs",
+    "preview": "astro preview --host 127.0.0.1 --port 4325"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.4",
+    "@astrojs/react": "^7.0.1",
+    "astro": "7.3.8",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  }
+}

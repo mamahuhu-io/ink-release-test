@@ -1,0 +1,49 @@
+.ink-content {
+  font-family: 'Vue Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.ink-content .ink-heading[data-level="2"] {
+  border-bottom: 2px solid #333333;
+}
+
+.ink-content .ink-quote {
+  color: #eeeeee;
+  padding: 10px 0 10px 15px;
+}
+
+.ink-content .ink-inline-code {
+  color: #f3b37f;
+  background-color: rgba(0, 0, 0, 0.2);
+  font-size: 13.6px;
+  font-weight: 700;
+}
+
+.ink-content .ink-code-block {
+  color: #c7c7c7;
+  background-color: #1a1a1a;
+  border: 1px solid #1c1c1c;
+  font-weight: 700;
+}
+
+.ink-content .ink-table {
+  font-family: 'Fira Code', 'Vue Mono', monospace;
+  font-size: 13.6px;
+}
+
+.ink-content .ink-table th {
+  background-color: #171717;
+  border: 1px solid transparent;
+  border-bottom: 0 none;
+}
+
+.ink-content .ink-table td {
+  border: 2px solid #1d1d1d;
+}
+
+.ink-content .ink-table tbody tr:nth-child(even) {
+  background-color: #1a1a1a;
+}
+
+.ink-content .ink-divider {
+  border-color: #2e2e2e;
+}

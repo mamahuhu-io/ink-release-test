@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 2, "contractVersion": 1, "id": "ink-adaptation-demo", "name": "Adaptation Demo", "fonts": [],
+  "variants": {
+    "light": { "colors": {}, "typography": { "lists": { "indentSize": 24 }, "editor": { "paragraphSpacing": 12 } } },
+    "dark": { "colors": {}, "typography": { "lists": { "indentSize": 32 }, "editor": { "paragraphSpacing": 18 } } }
+  },
+  "styles": { "light": "light.css", "dark": "dark.css" }
+}

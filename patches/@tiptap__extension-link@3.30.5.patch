@@ -1,0 +1,82 @@
+diff --git a/src/link.ts b/src/link.ts
+--- a/src/link.ts
++++ b/src/link.ts
+@@ -8,6 +8,20 @@
+ import { markdownLinkInputRule, markdownLinkPasteRule } from './helpers/markdownLink.js'
+ import { pasteHandler } from './helpers/pasteHandler.js'
+ import { UNICODE_WHITESPACE_REGEX_GLOBAL } from './helpers/whitespace.js'
++
++const PRE_REGISTERED_PROTOCOLS = ['tel', 'callto', 'sms', 'cid', 'xmpp'] as const
++const linkifyProtocolFlag = '__inkTiptapLinkifyProtocolsRegistered'
++const linkifyGlobalObject = typeof globalThis === 'undefined'
++  ? undefined
++  : (globalThis as Record<string, boolean | undefined>)
++
++if (linkifyGlobalObject && !linkifyGlobalObject[linkifyProtocolFlag]) {
++  PRE_REGISTERED_PROTOCOLS.forEach((protocol) => {
++    registerCustomProtocol(protocol)
++  })
++
++  linkifyGlobalObject[linkifyProtocolFlag] = true
++}
+ 
+ export interface LinkProtocolOptions {
+   /**
+diff --git a/dist/index.js b/dist/index.js
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -1,6 +1,15 @@
+ import { InputRule, Mark, PasteRule, combineTransactionSteps, findChildrenInRange, getAttributes, getChangedRanges, getMarksBetween, markInputRule, markPasteRule, mergeAttributes } from "@tiptap/core";
+ import { find, registerCustomProtocol, reset, tokenize } from "linkifyjs";
+ import { Plugin, PluginKey } from "@tiptap/pm/state";
++const PRE_REGISTERED_PROTOCOLS = ["tel", "callto", "sms", "cid", "xmpp"];
++const linkifyProtocolFlag = "__inkTiptapLinkifyProtocolsRegistered";
++const linkifyGlobalObject = typeof globalThis === "undefined" ? void 0 : globalThis;
++if (linkifyGlobalObject && !linkifyGlobalObject[linkifyProtocolFlag]) {
++  PRE_REGISTERED_PROTOCOLS.forEach((protocol) => {
++    registerCustomProtocol(protocol);
++  });
++  linkifyGlobalObject[linkifyProtocolFlag] = true;
++}
+ //#region src/helpers/whitespace.ts
+ const UNICODE_WHITESPACE_PATTERN = "[\0- \xA0 ᠎ -\u2029 　]";
+ const UNICODE_WHITESPACE_REGEX = new RegExp(UNICODE_WHITESPACE_PATTERN);
+@@ -312,7 +321,8 @@
+ 		});
+ 	},
+ 	onDestroy() {
+-		reset();
++		// Ink keeps a single editor shell alive across note swaps, so linkify's
++		// protocol registry must survive editor teardown and remount cycles.
+ 	},
+ 	inclusive() {
+ 		return this.options.autolink;
+diff --git a/dist/index.cjs b/dist/index.cjs
+--- a/dist/index.cjs
++++ b/dist/index.cjs
+@@ -5,6 +5,15 @@
+ let _tiptap_core = require("@tiptap/core");
+ let linkifyjs = require("linkifyjs");
+ let _tiptap_pm_state = require("@tiptap/pm/state");
++const PRE_REGISTERED_PROTOCOLS = ["tel", "callto", "sms", "cid", "xmpp"];
++const linkifyProtocolFlag = "__inkTiptapLinkifyProtocolsRegistered";
++const linkifyGlobalObject = typeof globalThis === "undefined" ? void 0 : globalThis;
++if (linkifyGlobalObject && !linkifyGlobalObject[linkifyProtocolFlag]) {
++  PRE_REGISTERED_PROTOCOLS.forEach((protocol) => {
++    (0, linkifyjs.registerCustomProtocol)(protocol);
++  });
++  linkifyGlobalObject[linkifyProtocolFlag] = true;
++}
+ //#region src/helpers/whitespace.ts
+ const UNICODE_WHITESPACE_PATTERN = "[\0- \xA0 ᠎ -\u2029 　]";
+ const UNICODE_WHITESPACE_REGEX = new RegExp(UNICODE_WHITESPACE_PATTERN);
+@@ -316,7 +325,8 @@
+ 		});
+ 	},
+ 	onDestroy() {
+-		(0, linkifyjs.reset)();
++		// Ink keeps a single editor shell alive across note swaps, so linkify's
++		// protocol registry must survive editor teardown and remount cycles.
+ 	},
+ 	inclusive() {
+ 		return this.options.autolink;

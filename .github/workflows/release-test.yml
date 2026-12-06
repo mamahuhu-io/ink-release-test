@@ -1,0 +1,215 @@
+name: Ink isolated release test
+
+on:
+  push:
+    tags: ['ink-test-v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ink-release-test-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: ${{ github.ref_name }}
+  NODE_OPTIONS: --max-old-space-size=6144
+
+jobs:
+  checks:
+    if: github.repository == 'mamahuhu-io/ink-release-test'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require a main-branch source commit
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa
+        with:
+          version: 10.33.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.21.1'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node --test scripts/release-test.test.mjs
+      - name: Validate isolated build profile
+        env:
+          INK_UPDATER_PUBLIC_KEY: ${{ vars.INK_UPDATER_PUBLIC_KEY || 'dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDEzMENEMTlEQjBEQkNBNUIKUldSYnl0dXduZEVNRStiK3JJRlVPTkQvSWxjZFV4eHFSMndYei9mMmJ6SmdXQ2x5UjdWc0lhcnEK' }}
+        run: node scripts/release-test.mjs prepare
+
+  build:
+    needs: checks
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            target: aarch64-apple-darwin
+            label: macos-arm64
+            bundles: app,dmg
+          - os: macos-15
+            target: x86_64-apple-darwin
+            label: macos-x64
+            bundles: app,dmg
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+            label: windows-x64
+            bundles: nsis
+          - os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            label: linux-x64
+            bundles: appimage,deb,rpm
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+    env:
+      INK_RELEASES_API_URL: https://api.github.com/repos/mamahuhu-io/ink-release-test/releases
+      INK_RELEASES_BASE_URL: https://raw.githubusercontent.com/mamahuhu-io/ink-release-test/main/.github/update-channel
+      INK_UPDATER_PUBLIC_KEY: ${{ vars.INK_UPDATER_PUBLIC_KEY || 'dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDEzMENEMTlEQjBEQkNBNUIKUldSYnl0dXduZEVNRStiK3JJRlVPTkQvSWxjZFV4eHFSMndYei9mMmJ6SmdXQ2x5UjdWc0lhcnEK' }}
+      BUILD_TARGET: ${{ matrix.target }}
+      BUILD_LABEL: ${{ matrix.label }}
+      BUILD_BUNDLES: ${{ matrix.bundles }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa
+        with:
+          version: 10.33.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.21.1'
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8
+        with:
+          toolchain: 1.88.0
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+        with:
+          workspaces: src-tauri -> target
+          key: release-test-${{ matrix.target }}
+      - name: Linux prerequisites
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libsoup-3.0-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf libfuse2 rpm fcitx5-frontend-gtk3
+      - run: pnpm install --frozen-lockfile
+      - name: Prepare isolated application identity and update profile
+        run: node scripts/release-test.mjs prepare
+      - name: Build Linux and Windows signed updates
+        if: runner.os != 'macOS'
+        shell: bash
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          test -n "$TAURI_SIGNING_PRIVATE_KEY"
+          pnpm tauri build --target "$BUILD_TARGET" --bundles "$BUILD_BUNDLES"
+      - name: Build signed and notarized macOS application
+        if: runner.os == 'macOS'
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          for key in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID TAURI_SIGNING_PRIVATE_KEY; do
+            test -n "${!key}" || { echo "Missing required signing credential: $key"; exit 1; }
+          done
+          KEYCHAIN_PATH="$RUNNER_TEMP/ink-test.keychain-db"
+          CERT_PATH="$RUNNER_TEMP/ink-test.p12"
+          trap 'security delete-keychain "$KEYCHAIN_PATH"; rm -f "$CERT_PATH"' EXIT
+          printf '%s' "$APPLE_CERTIFICATE" | base64 --decode > "$CERT_PATH"
+          KEYCHAIN_PASSWORD=$(openssl rand -hex 24)
+          echo "::add-mask::$KEYCHAIN_PASSWORD"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security import "$CERT_PATH" -P "$APPLE_CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security list-keychains -d user -s "$KEYCHAIN_PATH" "$HOME/Library/Keychains/login.keychain-db"
+          pnpm tauri build --target "$BUILD_TARGET" --bundles "$BUILD_BUNDLES"
+          APP="src-tauri/target/$BUILD_TARGET/release/bundle/macos/Ink Test.app"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          xcrun stapler validate "$APP"
+          spctl --assess --type execute --verbose=2 "$APP"
+      - name: Collect exact platform payloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p staged
+          BUNDLE="src-tauri/target/$BUILD_TARGET/release/bundle"
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            cp "$BUNDLE"/macos/*.app.tar.gz "staged/$BUILD_LABEL--Ink.Test.app.tar.gz"
+            cp "$BUNDLE"/macos/*.app.tar.gz.sig "staged/$BUILD_LABEL--Ink.Test.app.tar.gz.sig"
+            cp "$BUNDLE"/dmg/*.dmg "staged/$BUILD_LABEL--Ink.Test.dmg"
+          elif [[ "$RUNNER_OS" == Windows ]]; then
+            cp "$BUNDLE"/nsis/*.exe staged/windows-x64--Ink.Test.exe
+            cp "$BUNDLE"/nsis/*.exe.sig staged/windows-x64--Ink.Test.exe.sig
+          else
+            cp "$BUNDLE"/appimage/*.AppImage staged/linux-x64--Ink.Test.AppImage
+            cp "$BUNDLE"/appimage/*.AppImage.sig staged/linux-x64--Ink.Test.AppImage.sig
+            cp "$BUNDLE"/deb/*.deb staged/linux-x64--Ink.Test.deb
+            cp "$BUNDLE"/rpm/*.rpm staged/linux-x64--Ink.Test.rpm
+          fi
+          for asset in staged/*; do test -s "$asset"; done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: release-test-${{ matrix.label }}
+          path: staged/*
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: [checks, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.21.1'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: release-test-*
+          path: artifacts
+          merge-multiple: true
+      - run: node scripts/release-test.mjs metadata
+      - name: Generate checksums
+        working-directory: release-output
+        run: sha256sum -- * > ../SHA256SUMS && mv ../SHA256SUMS .
+      - name: Upload draft then publish the complete release
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" --json isDraft > release-state.json 2> release-state.err; then
+            node -e 'if (!JSON.parse(require("fs").readFileSync("release-state.json")).isDraft) throw new Error("Published releases cannot be overwritten")'
+          else
+            gh release create "$RELEASE_TAG" --verify-tag --draft --title "Ink Test $RELEASE_TAG" --notes 'Isolated release pipeline and online upgrade acceptance build.'
+          fi
+          gh release upload "$RELEASE_TAG" release-output/* --clobber
+          gh release edit "$RELEASE_TAG" --draft=false --latest
+      - name: Advance stable update channel after successful publication
+        run: |
+          set -euo pipefail
+          CHANNEL_PATH="repos/$GITHUB_REPOSITORY/contents/.github/update-channel/stable/latest.json"
+          CHANNEL_SHA=$(gh api "$CHANNEL_PATH" --jq .sha 2> channel-error.txt) || {
+            grep -q 'HTTP 404' channel-error.txt || { cat channel-error.txt; exit 1; }
+            CHANNEL_SHA=''
+          }
+          export CHANNEL_SHA
+          node -e 'const fs=require("fs"); fs.writeFileSync("channel-request.json", JSON.stringify({message:"chore: advance isolated test update channel", branch:"main", content:fs.readFileSync("release-output/stable-latest.json").toString("base64"), ...(process.env.CHANNEL_SHA ? {sha:process.env.CHANNEL_SHA}: {})}))'
+          gh api --method PUT "$CHANNEL_PATH" --input channel-request.json > /dev/null

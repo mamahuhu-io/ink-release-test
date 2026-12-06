@@ -1,0 +1,7 @@
+---
+import ThemeDetail from '../../components/pages/ThemeDetail.astro';
+import { themeCatalog } from '../../lib/theme-catalog';
+export function getStaticPaths() { return themeCatalog.map(theme => ({ params: { slug: theme.slug }, props: { theme } })); }
+const { theme } = Astro.props;
+---
+<ThemeDetail theme={theme} />

@@ -1,0 +1,10 @@
+---
+import { documents } from '../../lib/documents.mjs';
+import { themeCatalog } from '../../lib/theme-catalog';
+export function getStaticPaths() {
+  const paths = ['', 'features', 'download', 'docs', 'themes', ...themeCatalog.map(theme => `themes/${theme.slug}`), ...documents('en').map(item => `docs/${item.slug}`)];
+  return paths.map(path => ({ params: { path: path || undefined }, props: { target: path ? `/${path}/` : '/' } }));
+}
+const { target } = Astro.props;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="robots" content="noindex,nofollow" /><title>Redirecting · Ink</title><link rel="canonical" href={target} /><script is:inline define:vars={{ target }}>window.location.replace(target + window.location.search + window.location.hash);</script><meta http-equiv="refresh" content={`0;url=${target}`} /></head><body><a href={target}>Continue to Ink →</a></body></html>

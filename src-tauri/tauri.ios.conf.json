@@ -1,0 +1,11 @@
+{
+  "build": {
+    "beforeBuildCommand": "pnpm build"
+  },
+  "bundle": {
+    "resources": [],
+    "iOS": {
+      "minimumSystemVersion": "15.0"
+    }
+  }
+}

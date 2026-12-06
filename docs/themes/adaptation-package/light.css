@@ -1,0 +1,3 @@
+.ink-content .ink-callout[data-type="important"] { background-color: #f4eafa; border-left: 3px solid #7133aa; }
+.ink-content .ink-callout[data-type="important"] .ink-callout-title { color: #7133aa; }
+.ink-content .ink-highlight { background-color: #ffee99; }

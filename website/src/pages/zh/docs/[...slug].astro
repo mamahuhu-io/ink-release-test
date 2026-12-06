@@ -1,0 +1,9 @@
+---
+import Document from '../../../components/pages/Document.astro';
+import { documents } from '../../../lib/documents.mjs';
+export function getStaticPaths() {
+  return documents('zh').map(({ slug, page }) => ({ params: { slug }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+<Document page={page} />

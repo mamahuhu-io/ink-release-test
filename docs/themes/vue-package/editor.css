@@ -1,0 +1,69 @@
+.ink-content .ink-paragraph {
+  line-height: 1.6;
+  word-spacing: 0.8px;
+}
+
+.ink-content .ink-heading[data-level="1"] {
+  padding-bottom: 6.4px;
+  border-bottom: 0 none;
+}
+
+.ink-content .ink-heading[data-level="2"] {
+  padding-bottom: 0.5em;
+}
+
+.ink-content .ink-link {
+  color: #42b983;
+  font-weight: 600;
+  padding: 0 2px;
+  text-decoration: none;
+}
+
+.ink-content .ink-bold {
+  padding: 0 1px;
+}
+
+.ink-content .ink-italic {
+  padding: 0 5px 0 2px;
+}
+
+.ink-content .ink-quote {
+  background-color: rgba(66, 185, 131, 0.1);
+  border-left: 4px solid #42b983;
+  margin: 12.8px 0;
+  font-style: normal;
+}
+
+.ink-content .ink-inline-code {
+  font-family: 'Fira Code', 'Vue Mono', monospace;
+  border-radius: 2px;
+  padding: 2px 4px;
+}
+
+.ink-content .ink-code-block {
+  border-radius: 2px;
+  font-family: 'Fira Code', 'Vue Mono', monospace;
+  font-size: 13.6px;
+  line-height: 1.682353;
+  margin: 12.8px 0;
+  padding: 4.8px 0;
+}
+
+.ink-content .ink-table {
+  margin: 12.8px 0;
+}
+
+.ink-content .ink-table th,
+.ink-content .ink-table td {
+  padding: 6px 13px;
+  text-align: left;
+}
+
+.ink-content .ink-table th {
+  font-weight: 700;
+}
+
+.ink-content .ink-image {
+  border-radius: 0;
+  max-width: 100%;
+}

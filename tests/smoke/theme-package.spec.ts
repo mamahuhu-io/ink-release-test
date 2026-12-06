@@ -1,0 +1,87 @@
+import path from 'node:path'
+import { test, expect } from '@playwright/test'
+import { createFixtureDocumentRootCopy, openFixtureDocumentRoot, removeFixtureDocumentRootCopy } from '../helpers/fixtureDocumentRoot'
+import { triggerMenuCommand } from './testBridge'
+
+let folder: string
+test.beforeEach(async ({ page }) => {
+  folder = createFixtureDocumentRootCopy()
+  await openFixtureDocumentRoot(page, folder, { expectedReadyTitle: 'project' })
+  await page.getByRole('button', { name: 'Expand project', exact: true }).click()
+  await page.getByRole('button', { name: 'alpha-project.md', exact: true }).click()
+  await expect(page.locator('.bn-editor')).toBeVisible()
+  await page.locator('.bn-editor').click()
+  await page.keyboard.press('ControlOrMeta+End')
+  await page.keyboard.press('Enter')
+  await page.keyboard.type('> ')
+  await page.keyboard.insertText('A green quotation.')
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('Enter')
+  await page.keyboard.type('```')
+  await page.keyboard.press('Enter')
+  await page.keyboard.insertText('const answer = 42;')
+})
+test.afterEach(() => removeFixtureDocumentRootCopy(folder))
+
+test('folder fonts and scoped CSS follow appearance without replacing the editor', async ({ page }) => {
+  const editor = page.locator('.bn-editor')
+  const original = await editor.elementHandle()
+  await editor.click()
+  await page.keyboard.press('ControlOrMeta+End')
+  await page.keyboard.insertText(' Preserved edit.')
+  await triggerMenuCommand(page, 'app-settings')
+  await page.getByTestId('theme-import-folder').setInputFiles(path.resolve('docs/themes/vue-package'))
+  await expect(page.locator('html')).toHaveAttribute('data-ink-theme', 'ink-vue-package')
+  await page.getByTestId('settings-theme-light').click()
+  await expect(editor.locator('blockquote')).toHaveCSS('background-color', 'rgba(66, 185, 131, 0.1)')
+  await expect(editor.locator('h2')).toHaveCSS('border-bottom-width', '1px')
+  await expect(editor).toHaveCSS('font-family', /InkTheme_ink-vue-package/)
+  expect(await page.evaluate(() => Array.from(document.fonts).filter(face => face.family.startsWith('InkTheme_')).every(face => face.status === 'loaded'))).toBe(true)
+  await expect(editor.locator('[data-content-type="codeBlock"]')).toHaveCSS('background-color', 'rgb(248, 248, 248)')
+  await page.getByTestId('settings-save').click()
+  await page.screenshot({ path: '/tmp/ink-vue-package-light.png', fullPage: true })
+  await triggerMenuCommand(page, 'app-settings')
+  await page.getByTestId('settings-theme-dark').click()
+  await expect(editor.locator('blockquote')).toHaveCSS('background-color', 'rgba(66, 185, 131, 0.1)')
+  await page.getByTestId('settings-save').click()
+  await page.screenshot({ path: '/tmp/ink-vue-package-dark.png', fullPage: true })
+  expect(await original?.evaluate(node => node.isConnected)).toBe(true)
+  await expect(editor).toContainText('Preserved edit.')
+  await editor.click()
+  await page.keyboard.press('ControlOrMeta+z')
+  await expect(editor).not.toContainText('Preserved edit.')
+  await triggerMenuCommand(page, 'edit-toggle-raw-editor')
+  await expect(page.locator('.cm-scroller')).toHaveCSS('font-family', /InkTheme_ink-vue-package/)
+  await triggerMenuCommand(page, 'edit-toggle-raw-editor')
+  await triggerMenuCommand(page, 'app-settings')
+  await page.getByRole('button', { name: 'Restore default theme', exact: true }).click()
+  await expect(page.locator('#ink-theme-editor-styles')).toHaveCount(0)
+  expect(await page.evaluate(() => Array.from(document.fonts).filter(face => face.family.startsWith('InkTheme_')).length)).toBe(0)
+})
+
+test('replacement requires confirmation and invalid CSS preserves the current theme', async ({ page }) => {
+  await triggerMenuCommand(page, 'app-settings')
+  const folderInput = page.getByTestId('theme-import-folder')
+  await folderInput.setInputFiles(path.resolve('docs/themes/vue-package'))
+  await expect(page.locator('html')).toHaveAttribute('data-ink-theme', 'ink-vue-package')
+  await folderInput.setInputFiles(path.resolve('docs/themes/vue-package'))
+  await expect(page.getByRole('dialog', { name: 'Replace this theme?' })).toBeVisible()
+  await page.getByRole('dialog', { name: 'Replace this theme?' }).getByRole('button', { name: 'Cancel', exact: true }).click()
+  await folderInput.setInputFiles(path.resolve('docs/themes/vue-package'))
+  await page.getByRole('button', { name: 'Replace theme', exact: true }).click()
+  await expect(page.getByRole('dialog', { name: 'Replace this theme?' })).toHaveCount(0)
+  await folderInput.evaluate(input => {
+    const manifest = { schemaVersion: 2, id: 'bad-css', name: 'Bad CSS', variants: { light: { colors: {} } }, fonts: [], styles: { editor: 'editor.css' } }
+    const transfer = new DataTransfer()
+    for (const [name, content] of [['theme.json', JSON.stringify(manifest)], ['editor.css', 'body { display: none; }']]) {
+      const file = new File([content], name)
+      Object.defineProperty(file, 'webkitRelativePath', { value: `broken/${name}` })
+      transfer.items.add(file)
+    }
+    if (!(input instanceof HTMLInputElement)) throw new Error('Missing folder input')
+    input.files = transfer.files
+    input.dispatchEvent(new Event('change', { bubbles: true }))
+  })
+  await expect(page.getByRole('alert')).toContainText('editor.css')
+  await expect(page.locator('html')).toHaveAttribute('data-ink-theme', 'ink-vue-package')
+})

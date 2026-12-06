@@ -1,0 +1,20 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { localeForPath } from '../../lib/i18n.mjs';
+import { themeCatalog } from '../../lib/theme-catalog';
+const { lang, href } = localeForPath(Astro.url.pathname);
+const en = lang === 'en';
+---
+<Layout title={en ? 'Writing themes' : '写作主题'} active="themes">
+  <main id="main" class="wrap">
+    <section class="page-heading"><div class="eyebrow">MAKE IT YOUR OWN.</div><h1>{en ? 'A space that' : '写作空间，'}<br />{en ? 'feels like you.' : '也有你的风格。'}</h1><p>{en ? 'Three built-in themes. A starting point for your own.' : '从三款内置主题开始，找到自己的写作感受。'}</p></section>
+    <section class="theme-catalog" aria-label={en ? 'Built-in themes' : '内置主题'}>
+      {themeCatalog.map(theme => <Fragment key={theme.id}><a class="theme-card" href={href(`/themes/${theme.slug}/`)}>
+        <div class="theme-card-preview" style={theme.variables} aria-hidden="true"><span class="theme-mini-label">INK / {theme.name.toUpperCase()}</span><div class="theme-mini-title">Aa<span>{en ? 'Bb' : '字'}</span></div><div class="theme-mini-rule"></div><div class="theme-mini-lines"><i></i><i></i><i></i></div></div>
+        <div class="theme-card-content"><div class="theme-card-title"><h2>{theme.name}</h2><span class="theme-badge">{en ? 'Built in' : '内置'}</span></div><p>{theme.copy[lang][1]}</p><span class="theme-card-link">{en ? 'Explore theme' : '查看主题'}<span aria-hidden="true">→</span></span></div>
+      </a></Fragment>)}
+    </section>
+    <p class="theme-preview-note">{en ? 'Light-appearance illustrations, not app screenshots. Built-in themes are selected in Ink; no download is required.' : '以上为浅色外观示意，非应用截图。内置主题在 Ink 中直接选择，无需下载。'}</p>
+    <section class="theme-resources"><div><h2>{en ? 'Make room for your own style.' : '也可以，做一个自己的主题。'}</h2><p>{en ? 'Start with colors, then explore typography, local fonts and supported editor styles.' : '从配色开始，逐步了解排版、本地字体与受支持的编辑器样式。'}</p></div><div class="theme-resource-links"><a href={href('/docs/guides/manage-display-preferences/')}>{en ? 'Use themes' : '使用主题'} <span aria-hidden="true">→</span></a><a href={href('/docs/themes/create/')}>{en ? 'Create your first theme' : '制作第一个主题'} <span aria-hidden="true">→</span></a><a href={href('/docs/themes/packages/')}>{en ? 'Theme folders & fonts' : '主题文件夹与字体'} <span aria-hidden="true">→</span></a><a href={href('/docs/themes/reference/')}>{en ? 'Theme reference' : '主题样式参考'} <span aria-hidden="true">→</span></a></div></section>
+  </main>
+</Layout>

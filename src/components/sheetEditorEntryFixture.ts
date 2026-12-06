@@ -1,0 +1,38 @@
+import type { FileEntry } from '../types'
+
+export function makeEntry(overrides: Partial<FileEntry> = {}): FileEntry {
+  return {
+    path: '/vault/project-alpha.md',
+    filename: 'project-alpha.md',
+    title: 'Project Alpha',
+    isA: 'Project',
+    aliases: [],
+    belongsTo: [],
+    relatedTo: [],
+    status: null,
+    archived: false,
+    modifiedAt: null,
+    createdAt: null,
+    fileSize: 0,
+    snippet: '',
+    wordCount: 0,
+    relationships: {},
+    icon: null,
+    color: null,
+    order: null,
+    sidebarLabel: null,
+    template: null,
+    sort: null,
+    view: null,
+    visible: true,
+    organized: false,
+    favorite: false,
+    favoriteIndex: null,
+    listPropertiesDisplay: [],
+    outgoingLinks: [],
+    properties: {},
+    hasH1: false,
+    fileKind: 'markdown',
+    ...overrides,
+  }
+}
