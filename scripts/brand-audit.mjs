@@ -5,7 +5,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
-const ACTIVE_FILES = [
+const ALL_ACTIVE_FILES = [
   'SECURITY.md', '.editor-performance-thresholds.json', 'demo-documents/.fixture-manifest.json',
   'package.json', 'src-tauri/Cargo.toml', 'src-tauri/tauri.conf.json',
   'src-tauri/tauri.dev.conf.json', 'src-tauri/tauri.ios.conf.json',
@@ -19,6 +19,8 @@ const ACTIVE_FILES = [
   '.chunk/run-playwright-shards.sh', '.chunk/run-playwright-smoke.sh',
   '.chunk/run-sidecar-gates.sh', '.chunk/run-sidecar-gates-local.sh', '.chunk/run-sidecar-lane.sh',
 ]
+
+const ACTIVE_FILES = activeBrandFiles(existsSync(path.join(import.meta.dirname, '..', '.chunk')))
 
 const SOURCE_DIRECTORIES = ['src', 'src-tauri/src', 'mcp-server', 'site', 'public', '.circleci']
 const GENERATED_DIRECTORIES = new Set(['node_modules', '.git', 'dist', 'cache', 'build', 'target'])
@@ -103,14 +105,14 @@ function appleViolations(root) {
   })
 }
 
-export function activeBrandFiles(root) {
-  return existsSync(path.join(root, '.chunk'))
-    ? ACTIVE_FILES
-    : ACTIVE_FILES.filter(file => !file.startsWith('.chunk/'))
+export function activeBrandFiles(privateInfrastructurePresent) {
+  return privateInfrastructurePresent
+    ? ALL_ACTIVE_FILES
+    : ALL_ACTIVE_FILES.filter(file => !file.startsWith('.chunk/'))
 }
 
 export function auditBrand(root) {
-  const findings = activeBrandFiles(root).flatMap(file => brandViolations(file, readFileSync(path.join(root, file), 'utf8')))
+  const findings = ACTIVE_FILES.flatMap(file => brandViolations(file, readFileSync(path.join(root, file), 'utf8')))
   return [...new Set(findings.concat(auditBrandFiles(root), appleViolations(root)))]
 }
 

@@ -31,17 +31,15 @@ function fixture(t, files) {
   return root
 }
 
-test('public exports omit private sidecars while retaining required configuration checks', t => {
-  const root = fixture(t, {})
-  const files = activeBrandFiles(root)
+test('public exports omit private sidecars while retaining required configuration checks', () => {
+  const files = activeBrandFiles(false)
   assert.equal(files.some(file => file.startsWith('.chunk/')), false)
   assert.equal(files.includes('package.json'), true)
   assert.equal(files.includes('src-tauri/tauri.conf.json'), true)
 })
 
-test('private checkouts still require their entire sidecar configuration', t => {
-  const root = fixture(t, { '.chunk/config.json': '{}' })
-  const files = activeBrandFiles(root)
+test('private checkouts still require their entire sidecar configuration', () => {
+  const files = activeBrandFiles(true)
   assert.equal(files.includes('.chunk/config.json'), true)
   assert.equal(files.includes('.chunk/run-sidecar-gates-local.sh'), true)
 })
